@@ -5,7 +5,10 @@ import { UserToken } from './user-token.model';
 import { User } from './user.model';
 import { SystemVersion } from './system-version.model';
 import { SystemState } from './system-state.model';
-
+import { UserProfessional } from './user-professional.model';
+import { UserProfessionalToken } from './user-professional-token.model';
+import { UserProfessionalNotification } from './user-professional-notification.model';
+import { UserProfessionalSettingNotification } from './user-professional-setting-notification.model';
 export default [
   User,
   UserToken,
@@ -14,4 +17,8 @@ export default [
   SystemCountry,
   SystemState,
   SystemCity,
+  UserProfessional,
+  UserProfessionalToken,
+  UserProfessionalNotification,
+  UserProfessionalSettingNotification
 ];
