@@ -22,7 +22,7 @@ export class SystemCity {
     onUpdate: 'CASCADE',
   })
   state: SystemState[];
-  
+
   @OneToMany(()=> UserAddress, address => address.city, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE'
