@@ -1,0 +1,85 @@
+import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+
+import {Options} from './options.model';
+import {Service} from './service.model';
+import {Area} from './area.model';
+@Entity()
+export class UserService{
+    @PrimaryGeneratedColumn()
+    id:number;
+    @Column({
+        length: 50,
+    })
+
+    @Column({
+        length: 5,
+    })
+    hours: string
+ 
+    @Column({
+        nullable: false,
+        type: 'double', precision: 8, scale: 2
+    })
+    tip: number;
+
+    @Column({
+        nullable: false,
+        type: 'double', precision: 8, scale: 2
+    })
+    discount: number;
+
+    @Column({
+        nullable: false,
+        type: 'double', precision: 8, scale: 2
+    })
+    subtotal: number;    
+    @Column({
+        nullable: false,
+        type: 'double', precision: 8, scale: 2
+    })
+    total: number;    
+        
+    @Column({
+        nullable: false,
+        type: 'double', precision: 8, scale: 2
+    })
+    homeMeters: number;
+
+    @Column({
+        default: 0,    
+    })
+    calificationService: number; 
+
+    @Column({
+        default: 0,    
+    })
+    calificationProfessional: number; 
+
+    @Column({
+        length: 20,
+    })
+    phone: string;
+
+    @Column({
+        length: 300,
+    })
+    comment: string    
+
+    @Column({
+        length: 5
+    })
+    dateService: Date;
+
+    @Column({
+        length: 10
+    })
+    hourInit: string;
+
+    @Column({
+        length: 10
+    })
+    hourEnd: string;    
+
+    @Column(() => Options)
+    options: Options;
+}

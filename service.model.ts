@@ -1,6 +1,8 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column,Entity,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
+import {ServiceArea} from './service-area.model';
+
 @Entity()
 export class Service{
     @PrimaryGeneratedColumn()
@@ -21,6 +23,12 @@ export class Service{
     })
     photoUrl: string;
 
+    @OneToMany(() => ServiceArea, servicearea => servicearea.service, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+      })
+      servicearea: ServiceArea[];
+    
     @Column(() => Options)
     options: Options;
 }

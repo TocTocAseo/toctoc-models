@@ -17,6 +17,7 @@ import { PaymentMethod } from './payment-method.model';
 import { SystemQuestion } from './system-question.model';
 import { Service } from './service.model';
 import { Area } from './area.model';
+import { ServiceArea } from './service-area.model';
 export default [
   User,
   UserToken,
@@ -36,5 +37,6 @@ export default [
   PaymentMethod,
   SystemQuestion,
   Service,
-  Area
+  Area,
+  ServiceArea
 ];
