@@ -1,6 +1,8 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Options } from './options.model';
 import { SystemState } from './system-state.model';
+import { UserAddress } from './user-address.model';
+import { UserAdminbo } from './user-adminbo.model';
 
 @Entity()
 export class SystemCity {
@@ -19,5 +21,12 @@ export class SystemCity {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  state: SystemState;
+  state: SystemState[];
+  
+  @OneToMany(()=> UserAddress, address => address.city, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE'
+  })
+  address: UserAddress[];
+ 
 }

@@ -2,7 +2,7 @@ import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
 import {User} from './user.model';
-
+import {SystemCity} from './system-city.model'
 @Entity()
 export class UserAddress{
     @PrimaryGeneratedColumn()
@@ -69,6 +69,12 @@ export class UserAddress{
         onUpdate: 'CASCADE'
     })
     user: User;
+
+    @ManyToOne(()=> SystemCity, city => city.address,{
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
+    })
+    city: SystemCity;
 
     @Column(() => Options)
     options: Options;
