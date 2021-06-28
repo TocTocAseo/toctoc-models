@@ -4,7 +4,8 @@ import { AccountType } from '../enums/account-type.enum';
 import { Options } from './options.model';
 import { UserSettingNotification } from './user-setting-notification.model';
 import { UserToken } from './user-token.model';
-
+import { UserNotification } from './user-notification.model';
+import { UserAddress } from './user-address.model';
 @Entity()
 export class User implements BaseUser {
   @PrimaryColumn({
@@ -76,7 +77,19 @@ export class User implements BaseUser {
 
   @OneToOne(() => UserSettingNotification, notif => notif.user)
   notificationSettings: UserSettingNotification;
+  
+  @OneToMany(()=>UserNotification, notifications => notifications.user,{
+    onDelete:'CASCADE',
+    onUpdate:'CASCADE'
+  })
+  notifications: UserNotification[];
 
+  @OneToMany(()=>UserAddress, address => address.user,{
+    onDelete:'CASCADE',
+    onUpdate:'CASCADE'
+  })
+  address: UserAddress[];
+  
   @Column(() => Options)
   options: Options;
 }

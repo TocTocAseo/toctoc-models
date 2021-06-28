@@ -24,10 +24,6 @@ export class UserProfessionalNotification{
         default: 'push'
     })
     channel: string;
-    @Column({
-        length: 20
-    })
-    application: string;
 
     @ManyToOne(()=> UserProfessional, userProfessional => userProfessional.notifications,{
         onDelete: 'CASCADE',
