@@ -9,6 +9,7 @@ import { UserProfessional } from './user-professional.model';
 import { UserProfessionalToken } from './user-professional-token.model';
 import { UserProfessionalNotification } from './user-professional-notification.model';
 import { UserProfessionalSettingNotification } from './user-professional-setting-notification.model';
+import { UserProfessionalSchedule } from './user-professional-schedule.model';
 export default [
   User,
   UserToken,
@@ -20,5 +21,6 @@ export default [
   UserProfessional,
   UserProfessionalToken,
   UserProfessionalNotification,
-  UserProfessionalSettingNotification
+  UserProfessionalSettingNotification,
+  UserProfessionalSchedule
 ];

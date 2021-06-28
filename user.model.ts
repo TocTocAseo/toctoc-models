@@ -19,6 +19,12 @@ export class User implements BaseUser {
 
   @Column({
     length: 50,
+    nullable: true
+  })
+  ocupation: string;
+
+  @Column({
+    length: 50,
   })
   email: string;
 
@@ -27,8 +33,36 @@ export class User implements BaseUser {
   })
   password: string;
 
+  @Column({
+    length: 30,
+    default: ''
+  })
+  verificationCode: string;
+  
   @Column({ nullable: true })
   photoUrl: string;
+
+  @Column({
+    length: 30,
+    default: 'none'
+  })
+  pet: string;
+
+  @Column({
+    length: 30,
+    default: 'none'
+  })
+  phoneNumber: string;
+
+  @Column({
+    default: false,
+  })
+  verifyAccount: boolean;
+
+  @Column({
+    nullable: true
+  })
+  birthday: Date;
 
   @Column({
     type: 'enum',
@@ -42,11 +76,6 @@ export class User implements BaseUser {
 
   @OneToOne(() => UserSettingNotification, notif => notif.user)
   notificationSettings: UserSettingNotification;
-
-  @Column({
-    default: '',
-  })
-  verificationCode: string;
 
   @Column(() => Options)
   options: Options;
