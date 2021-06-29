@@ -23,6 +23,8 @@ import { ServiceStatus } from './service-status.model';
 import { UserService } from './user-service.model';
 import { UserServiceExtra } from './user-service-extra.model';
 import { ServiceExtra } from './service-extra.model';
+import { Machine } from './machine.model';
+import { ServiceRentMachine } from './service-rent-machine.model';
 export default [
   User,
   UserToken,
@@ -48,5 +50,7 @@ export default [
   ServiceStatus,
   ServiceExtra,
   UserService,
-  UserServiceExtra
+  UserServiceExtra,
+  Machine,
+  ServiceRentMachine
 ];
