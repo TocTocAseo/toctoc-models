@@ -1,8 +1,10 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column,Entity,ManyToOne,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
 import {Service} from './service.model';
 import {Area} from './area.model';
+import {ServiceStatus} from './service-status.model';
+import {UserServiceExtra} from './user-service-extra.model';
 @Entity()
 export class UserService{
     @PrimaryGeneratedColumn()
@@ -65,9 +67,7 @@ export class UserService{
     })
     comment: string    
 
-    @Column({
-        length: 5
-    })
+    @Column()
     dateService: Date;
 
     @Column({
@@ -79,6 +79,17 @@ export class UserService{
         length: 10
     })
     hourEnd: string;    
+
+    @OneToMany(()=>ServiceStatus, serviceStatus => serviceStatus.userService,{
+        onDelete:'CASCADE',
+        onUpdate:'CASCADE'
+    })
+    serviceStatus: ServiceStatus[];
+    @OneToMany(()=>UserServiceExtra, userServiceExtra => userServiceExtra.userService,{
+        onDelete:'CASCADE',
+        onUpdate:'CASCADE'
+    })
+    userServiceExtra: UserServiceExtra[];    
 
     @Column(() => Options)
     options: Options;
