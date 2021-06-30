@@ -2,7 +2,7 @@ import { Column,Entity,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
 import {ServiceArea} from './service-area.model';
-
+import {Gift} from './gift.model';
 @Entity()
 export class Service{
     @PrimaryGeneratedColumn()
@@ -29,6 +29,12 @@ export class Service{
       })
       servicearea: ServiceArea[];
     
+    @OneToMany(()=>Gift, gift => gift.service,{
+        onDelete:'CASCADE',
+        onUpdate:'CASCADE'
+    })
+    gift: Gift[];
+
     @Column(() => Options)
     options: Options;
 }

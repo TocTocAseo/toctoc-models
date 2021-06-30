@@ -6,6 +6,7 @@ import {Area} from './area.model';
 import {ServiceStatus} from './service-status.model';
 import {UserServiceExtra} from './user-service-extra.model';
 import {ServiceRentMachine} from './service-rent-machine.model';
+import {UserServiceGift} from './user-service-gift.model';
 @Entity()
 export class UserService{
     @PrimaryGeneratedColumn()
@@ -95,8 +96,13 @@ export class UserService{
         onDelete:'CASCADE',
         onUpdate:'CASCADE'
     })
-    serviceRentMachine: ServiceRentMachine[];    
-
+    serviceRentMachine: ServiceRentMachine[];
+    @OneToMany(()=>UserServiceGift, userServiceGift => userServiceGift.userService,{
+        onDelete:'CASCADE',
+        onUpdate:'CASCADE'
+    })
+    userServiceGift: UserServiceGift[];        
+     
     @Column(() => Options)
     options: Options;
 }

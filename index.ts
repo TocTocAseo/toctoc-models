@@ -22,9 +22,16 @@ import { Statuses } from './statuses.model';
 import { ServiceStatus } from './service-status.model';
 import { UserService } from './user-service.model';
 import { UserServiceExtra } from './user-service-extra.model';
+import { UserServicePicture } from './user-service-picture.model';
 import { ServiceExtra } from './service-extra.model';
 import { Machine } from './machine.model';
 import { ServiceRentMachine } from './service-rent-machine.model';
+import { Gift } from './gift.model';
+import { UserServiceGift } from './user-service-gift.model';
+import { GiftDiscount } from './gift-discount.model';
+import { GiftMachine } from './gift-machine.model';
+import { GiftReinforcement } from './gift-reinforcement.model';
+
 export default [
   User,
   UserToken,
@@ -51,6 +58,12 @@ export default [
   ServiceExtra,
   UserService,
   UserServiceExtra,
+  UserServicePicture,
   Machine,
-  ServiceRentMachine
+  ServiceRentMachine,
+  Gift,
+  UserServiceGift,
+  GiftDiscount,
+  GiftMachine,
+  GiftReinforcement
 ];
