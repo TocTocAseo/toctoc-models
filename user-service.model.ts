@@ -1,4 +1,4 @@
-import { Column,Entity,ManyToOne,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
+import { Column,Entity,ManyToOne,OneToOne,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
 import {Service} from './service.model';
@@ -7,6 +7,8 @@ import {ServiceStatus} from './service-status.model';
 import {UserServiceExtra} from './user-service-extra.model';
 import {ServiceRentMachine} from './service-rent-machine.model';
 import {UserServiceGift} from './user-service-gift.model';
+import {UserServicePicture} from './user-service-picture.model';
+import {UserServicePaymentInfo} from './user-service-paymentinfo.model';
 @Entity()
 export class UserService{
     @PrimaryGeneratedColumn()
@@ -101,8 +103,18 @@ export class UserService{
         onDelete:'CASCADE',
         onUpdate:'CASCADE'
     })
-    userServiceGift: UserServiceGift[];        
-     
+    userServiceGift: UserServiceGift[];   
+    
+    @OneToMany(()=>UserServicePicture, UserServicePicture => UserServicePicture.userService,{
+        onDelete:'CASCADE',
+        onUpdate:'CASCADE'
+    })
+    UserServicePicture: UserServicePicture[];       
+    @OneToOne(()=>UserServicePaymentInfo, userServicePaymentInfo => userServicePaymentInfo.userService,{
+        onDelete:'CASCADE',
+        onUpdate:'CASCADE'
+    })
+    userServicePaymentInfo: UserServicePaymentInfo;     
     @Column(() => Options)
     options: Options;
 }

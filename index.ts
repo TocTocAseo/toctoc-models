@@ -23,6 +23,7 @@ import { ServiceStatus } from './service-status.model';
 import { UserService } from './user-service.model';
 import { UserServiceExtra } from './user-service-extra.model';
 import { UserServicePicture } from './user-service-picture.model';
+import { UserServicePaymentInfo } from './user-service-paymentinfo.model';
 import { ServiceExtra } from './service-extra.model';
 import { Machine } from './machine.model';
 import { ServiceRentMachine } from './service-rent-machine.model';
@@ -59,6 +60,7 @@ export default [
   UserService,
   UserServiceExtra,
   UserServicePicture,
+  UserServicePaymentInfo,
   Machine,
   ServiceRentMachine,
   Gift,

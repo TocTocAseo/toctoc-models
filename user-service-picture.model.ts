@@ -9,7 +9,11 @@ export class UserServicePicture{
  
     @Column()
     photoUrl: string;
-
+    @ManyToOne(()=>UserService, userService => userService.UserServicePicture,{
+        onDelete:'CASCADE',
+        onUpdate:'CASCADE'
+    })
+    userService: UserService;  
     @Column(() => Options)
     options: Options;
 }
