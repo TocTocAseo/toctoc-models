@@ -35,7 +35,6 @@ export class User implements BaseUser {
   password: string;
 
   @Column({
-    length: 30,
     default: ''
   })
   verificationCode: string;

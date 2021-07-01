@@ -2,10 +2,10 @@ import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 //import { BaseToken } from '../../api/interfaces/base-token.interface';
 import { Platform } from '../enums/platform.enum';
 import { Options } from './options.model';
-import { UserProfessional } from './user-professional.model';
+import { Professional } from './professional.model';
 
 @Entity()
-export class UserProfessionalToken {
+export class ProfessionalToken {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -20,12 +20,12 @@ export class UserProfessionalToken {
   })
   version: string;
 
-  @ManyToOne(() => UserProfessional, UserProfessional => UserProfessional.tokens, {
+  @ManyToOne(() => Professional, professional => professional.tokens, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
     nullable: true,
   })
-  UserProfessional: UserProfessional;
+  professional: Professional;
 
   @Column({
     type: 'enum',

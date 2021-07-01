@@ -1,13 +1,13 @@
 import { Column, Entity, OneToMany, OneToOne, PrimaryColumn } from 'typeorm';
 import { AccountType } from '../enums/account-type.enum';
 import { Options } from './options.model';
-import { UserProfessionalSettingNotification } from './user-professional-setting-notification.model';
-import { UserProfessionalToken } from './user-professional-token.model';
-import { UserProfessionalNotification } from './user-professional-notification.model';
-import { UserProfessionalSchedule } from './user-professional-schedule.model';
+import { ProfessionalSettingNotification } from './professional-setting-notification.model';
+import { ProfessionalToken } from './professional-token.model';
+import { ProfessionalNotification } from './professional-notification.model';
+import { ProfessionalSchedule } from './professional-schedule.model';
 
 @Entity()
-export class UserProfessional {
+export class Professional {
   @PrimaryColumn({
     length: 36,
   })
@@ -76,23 +76,23 @@ export class UserProfessional {
   })
   type: AccountType;
 
-  @OneToMany(() => UserProfessionalToken, userProfessionalToken => userProfessionalToken.UserProfessional)
-  tokens: UserProfessionalToken[];
+  @OneToMany(() => ProfessionalToken, professionalToken => professionalToken.professional)
+  tokens: ProfessionalToken[];
 
-  @OneToMany(()=>UserProfessionalNotification, userProfessionalNotification => userProfessionalNotification.userProfessional,{
+  @OneToMany(()=>ProfessionalNotification, professionalNotification => professionalNotification.professional,{
     onDelete:'CASCADE',
     onUpdate:'CASCADE'
   })
-  notifications: UserProfessionalNotification[];
+  notifications: ProfessionalNotification[];
 
-  @OneToOne(() => UserProfessionalSettingNotification, notif => notif.UserProfessional)
-  notificationSettings: UserProfessionalSettingNotification;
+  @OneToOne(() => ProfessionalSettingNotification, notif => notif.professional)
+  notificationSettings: ProfessionalSettingNotification;
  
-  @OneToMany(()=>UserProfessionalSchedule, schedule => schedule.userProfessional,{
+  @OneToMany(()=>ProfessionalSchedule, schedule => schedule.professional,{
     onDelete:'CASCADE',
     onUpdate:'CASCADE'
   })
-  schedule: UserProfessionalSchedule[];
+  schedule: ProfessionalSchedule[];
 
   @Column(() => Options)
   options: Options;

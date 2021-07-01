@@ -7,11 +7,11 @@ import { UserNotification } from './user-notification.model';
 import { UserAddress } from './user-address.model';
 import { SystemVersion } from './system-version.model';
 import { SystemState } from './system-state.model';
-import { UserProfessional } from './user-professional.model';
-import { UserProfessionalToken } from './user-professional-token.model';
-import { UserProfessionalNotification } from './user-professional-notification.model';
-import { UserProfessionalSettingNotification } from './user-professional-setting-notification.model';
-import { UserProfessionalSchedule } from './user-professional-schedule.model';
+import { Professional } from './professional.model';
+import { ProfessionalToken } from './professional-token.model';
+import { ProfessionalNotification } from './professional-notification.model';
+import { ProfessionalSettingNotification } from './professional-setting-notification.model';
+import { ProfessionalSchedule } from './professional-schedule.model';
 import { UserAdminbo } from './user-adminbo.model';
 import { PaymentMethod } from './payment-method.model';
 import { SystemQuestion } from './system-question.model';
@@ -43,11 +43,11 @@ export default [
   SystemCountry,
   SystemState,
   SystemCity,
-  UserProfessional,
-  UserProfessionalToken,
-  UserProfessionalNotification,
-  UserProfessionalSettingNotification,
-  UserProfessionalSchedule,
+  Professional,
+  ProfessionalToken,
+  ProfessionalNotification,
+  ProfessionalSettingNotification,
+  ProfessionalSchedule,
   UserAdminbo,
   PaymentMethod,
   SystemQuestion,

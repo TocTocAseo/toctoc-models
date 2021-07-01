@@ -7,19 +7,19 @@ import {
   } from 'typeorm';
   //import { BaseSettingNotification } from '../../api/interfaces/base-setting-notification.interface';
   import { Options } from './options.model';
-  import { UserProfessional } from './user-professional.model';
+  import { Professional } from './professional.model';
   
   @Entity()
-  export class UserProfessionalSettingNotification {
+  export class ProfessionalSettingNotification {
     @PrimaryGeneratedColumn()
     id: number;
   
-    @OneToOne(() => UserProfessional, UserProfessional => UserProfessional.notificationSettings, {
+    @OneToOne(() => Professional, professional => professional.notificationSettings, {
       onDelete: 'CASCADE',
       onUpdate: 'CASCADE',
     })
     @JoinColumn()
-    UserProfessional: UserProfessional;
+    professional: Professional;
   
     @Column({
       type: 'boolean',

@@ -1,10 +1,10 @@
 import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
-import {UserProfessional} from './user-professional.model';
+import {Professional} from './professional.model';
 
 @Entity()
-export class UserProfessionalSchedule{
+export class ProfessionalSchedule{
     @PrimaryGeneratedColumn()
     id:number;
 
@@ -21,11 +21,11 @@ export class UserProfessionalSchedule{
     })
     hourEnd: string;    
 
-    @ManyToOne(()=> UserProfessional, userProfessional => userProfessional.schedule,{
+    @ManyToOne(()=> Professional, professional => professional.schedule,{
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE'
     })
-    userProfessional: UserProfessional;
+    professional: Professional;
 
     @Column(() => Options)
     options: Options;

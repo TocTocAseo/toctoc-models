@@ -1,10 +1,10 @@
 import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
-import {UserProfessional} from './user-professional.model';
+import {Professional} from './professional.model';
 
 @Entity()
-export class UserProfessionalNotification{
+export class ProfessionalNotification{
     @PrimaryGeneratedColumn()
     id:number;
 
@@ -25,11 +25,11 @@ export class UserProfessionalNotification{
     })
     channel: string;
 
-    @ManyToOne(()=> UserProfessional, userProfessional => userProfessional.notifications,{
+    @ManyToOne(()=> Professional, professional => professional.notifications,{
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE'
     })
-    userProfessional: UserProfessional;
+    professional: Professional;
 
     @Column(() => Options)
     options: Options;
