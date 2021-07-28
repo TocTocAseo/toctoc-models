@@ -12,7 +12,9 @@ import { ProfessionalToken } from './professional-token.model';
 import { ProfessionalNotification } from './professional-notification.model';
 import { ProfessionalSettingNotification } from './professional-setting-notification.model';
 import { ProfessionalSchedule } from './professional-schedule.model';
-import { UserAdminbo } from './user-adminbo.model';
+import { Admin } from './admin.model';
+import { AdminToken } from './admin-token.model';
+import { AdminSettingNotification } from './admin-setting-notification.model';
 import { PaymentMethod } from './payment-method.model';
 import { SystemQuestion } from './system-question.model';
 import { Service } from './service.model';
@@ -48,7 +50,9 @@ export default [
   ProfessionalNotification,
   ProfessionalSettingNotification,
   ProfessionalSchedule,
-  UserAdminbo,
+  AdminSettingNotification,
+  AdminToken,
+  Admin,
   PaymentMethod,
   SystemQuestion,
   Service,

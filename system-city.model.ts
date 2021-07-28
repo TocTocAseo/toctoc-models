@@ -2,7 +2,7 @@ import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'ty
 import { Options } from './options.model';
 import { SystemState } from './system-state.model';
 import { UserAddress } from './user-address.model';
-import { UserAdminbo } from './user-adminbo.model';
+//import { UserAdminbo } from './user-adminbo.model';
 
 @Entity()
 export class SystemCity {

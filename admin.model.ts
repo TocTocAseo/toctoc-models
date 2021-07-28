@@ -1,9 +1,10 @@
 import { Column, Entity, OneToMany, OneToOne, PrimaryColumn } from 'typeorm';
 import { AccountType } from '../enums/account-type.enum';
 import { Options } from './options.model';
-
+import { AdminToken } from './admin-token.model';
+import { AdminSettingNotification } from './admin-setting-notification.model';
 @Entity()
-export class UserAdminbo {
+export class Admin {
   @PrimaryColumn({
     length: 36,
   })
@@ -45,6 +46,12 @@ export class UserAdminbo {
     default:'admin'
   })
   role: string;
+
+  @OneToMany(() => AdminToken, adminToken => adminToken.admin)
+  tokens: AdminToken[];
+
+  @OneToOne(() => AdminSettingNotification, notif => notif.admin)
+  notificationSettings: AdminSettingNotification;
 
   @Column(() => Options)
   options: Options;
