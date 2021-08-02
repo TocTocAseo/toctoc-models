@@ -40,17 +40,26 @@ export class Admin {
   })
   phoneNumber: string;
 
-
+  @Column({
+    default: ''
+  })
+  verificationCode: string;
+  @Column({
+    type: 'enum',
+    enum: AccountType,
+    default: AccountType.App,
+  })
+  type: AccountType;
   @Column({
     length: 20,
     default:'admin'
   })
   role: string;
 
-  @OneToMany(() => AdminToken, adminToken => adminToken.admin)
+  @OneToMany(() => AdminToken, adminToken => adminToken.user)
   tokens: AdminToken[];
 
-  @OneToOne(() => AdminSettingNotification, notif => notif.admin)
+  @OneToOne(() => AdminSettingNotification, notif => notif.user)
   notificationSettings: AdminSettingNotification;
 
   @Column(() => Options)

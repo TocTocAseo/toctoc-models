@@ -19,7 +19,7 @@ import {
       onUpdate: 'CASCADE',
     })
     @JoinColumn()
-    admin: Admin;
+    user: Admin;
   
     @Column({
       type: 'boolean',
