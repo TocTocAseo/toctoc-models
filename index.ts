@@ -34,6 +34,7 @@ import { UserServiceGift } from './user-service-gift.model';
 import { GiftDiscount } from './gift-discount.model';
 import { GiftMachine } from './gift-machine.model';
 import { GiftReinforcement } from './gift-reinforcement.model';
+import { AreaDescriptionItem } from './area-description-item.model';
 
 export default [
   User,
@@ -57,6 +58,7 @@ export default [
   SystemQuestion,
   Service,
   Area,
+  AreaDescriptionItem,
   ServiceArea,
   Statuses,
   ServiceStatus,

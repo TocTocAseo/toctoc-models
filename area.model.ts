@@ -1,7 +1,8 @@
-import { Column,Entity,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
+import { Column,Entity,OneToMany,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
 import {ServiceArea} from './service-area.model';
+import { AreaDescriptionItem } from './area-description-item.model';
 @Entity()
 export class Area{
     @PrimaryGeneratedColumn()
@@ -13,25 +14,41 @@ export class Area{
     name: string;
 
     @Column({
-        length: 50,
+        length: 400,
     })
     description: string;    
-
+    @Column({
+        length: 200,
+        nullable: true
+    })
+    aditionalText: string;  
     @Column({
         length: 250
     })
     photoUrl: string;
+   
 
     @Column({
-        default: 0
+        length: 250
     })
-    hasQuantity: number;    
+    icon: string;
+   
+    @Column({
+        default: 0
+        })
+    quantity: number;     
 
     @OneToMany(() => ServiceArea, servicearea => servicearea.area, {
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
       })
-      servicearea: ServiceArea[];
+    servicearea: ServiceArea[];
+
+    @OneToMany(() => AreaDescriptionItem, areaDescriptionItem => areaDescriptionItem.area, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+      })
+    areaDescriptionItem: AreaDescriptionItem[];
 
     @Column(() => Options)
     options: Options;
