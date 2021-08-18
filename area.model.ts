@@ -23,6 +23,11 @@ export class Area{
     })
     aditionalText: string;  
     @Column({
+        length: 5,
+        default: 'no'
+    })
+    aditionalArea: string;      
+    @Column({
         length: 250
     })
     photoUrl: string;
@@ -32,7 +37,11 @@ export class Area{
         length: 250
     })
     icon: string;
-   
+    @Column({
+        nullable: true,
+        type: 'double', precision: 8, scale: 2
+      })
+      value: number;
     @Column({
         default: 0
         })
