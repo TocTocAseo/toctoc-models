@@ -39,12 +39,13 @@ export class Area{
     icon: string;
     @Column({
         nullable: true,
-        type: 'double', precision: 8, scale: 2
-      })
-      value: number;
+        type: 'double', precision: 8, scale: 2,
+        default: 0
+    })
+    value: number;
     @Column({
         default: 0
-        })
+    })
     quantity: number;     
 
     @OneToMany(() => ServiceArea, servicearea => servicearea.area, {
