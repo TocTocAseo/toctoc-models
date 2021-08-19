@@ -35,6 +35,7 @@ import { GiftDiscount } from './gift-discount.model';
 import { GiftMachine } from './gift-machine.model';
 import { GiftReinforcement } from './gift-reinforcement.model';
 import { AreaDescriptionItem } from './area-description-item.model';
+import { MachineDescriptionItem } from './machine-description-item.model';
 
 export default [
   User,
@@ -68,6 +69,7 @@ export default [
   UserServicePicture,
   UserServicePaymentInfo,
   Machine,
+  MachineDescriptionItem,
   ServiceRentMachine,
   Gift,
   UserServiceGift,
