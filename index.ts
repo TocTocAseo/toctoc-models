@@ -38,6 +38,8 @@ import { AreaDescriptionItem } from './area-description-item.model';
 import { MachineDescriptionItem } from './machine-description-item.model';
 import { ServiceType } from './service-type.model';
 import { ServiceTypeHour } from './service-type-hour.model';
+import { ServiceTypePrimaryArea } from './service-type-primary-area.model';
+import { ServiceTypeSecondaryArea } from './service-type-secondary-area.model';
 
 export default [
   User,
@@ -79,5 +81,7 @@ export default [
   GiftMachine,
   GiftReinforcement,
   ServiceType,
-  ServiceTypeHour
+  ServiceTypeHour,
+  ServiceTypePrimaryArea,
+  ServiceTypeSecondaryArea
 ];

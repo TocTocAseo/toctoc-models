@@ -3,6 +3,7 @@ import { Column,Entity,OneToMany,ManyToOne,PrimaryGeneratedColumn } from 'typeor
 import {Options} from './options.model';
 import {ServiceType} from './service-type.model';
 
+
 @Entity()
 export class ServiceTypeHour{
     @PrimaryGeneratedColumn()
@@ -10,10 +11,20 @@ export class ServiceTypeHour{
 
 
     @ManyToOne(() => ServiceType, serviceType => serviceType.hours, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
+    })
     serviceType: ServiceType; 
+
+    @Column({
+      length: 10,
+    })
+    open: string;
+
+    @Column({
+      length: 10,
+    })
+    close: string;  
  
     @Column(() => Options)
     options: Options;

@@ -3,7 +3,8 @@ import { Column,Entity,OneToMany,ManyToOne,PrimaryGeneratedColumn } from 'typeor
 import {Options} from './options.model';
 import {ServiceTypeHour} from './service-type-hour.model';
 import {Area} from './area.model';
-
+import {ServiceTypePrimaryArea} from './service-type-primary-area.model';
+import {ServiceTypeSecondaryArea} from './service-type-secondary-area.model';
 @Entity()
 export class ServiceType{
     @PrimaryGeneratedColumn()
@@ -19,19 +20,26 @@ export class ServiceType{
         type: 'double', precision: 8, scale: 2,
         default: 0
     })
-    value: number;
+    price: number;
     
     @OneToMany(() => ServiceTypeHour, hours => hours.serviceType, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
     })
     hours: ServiceTypeHour[]; 
+    
+    @OneToMany(() => ServiceTypePrimaryArea, primaryArea => primaryArea.serviceType, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+        })
+    primaryArea: ServiceTypePrimaryArea[]; 
 
-   /* @OneToMany(() => Area, area => area.serviceType, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-    })
-    Area: ServiceTypeHour[];  */
+    @OneToMany(() => ServiceTypeSecondaryArea, secondaryArea => secondaryArea.serviceType, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+        })
+    secondaryArea: ServiceTypeSecondaryArea[]; 
+ 
 
     @Column(() => Options)
     options: Options;
