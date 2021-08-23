@@ -40,6 +40,8 @@ import { ServiceType } from './service-type.model';
 import { ServiceTypeHour } from './service-type-hour.model';
 import { ServiceTypePrimaryArea } from './service-type-primary-area.model';
 import { ServiceTypeSecondaryArea } from './service-type-secondary-area.model';
+import { Property } from './property.model';
+import { PropertyServiceType } from './property-service-type.model';
 
 export default [
   User,
@@ -83,5 +85,7 @@ export default [
   ServiceType,
   ServiceTypeHour,
   ServiceTypePrimaryArea,
-  ServiceTypeSecondaryArea
+  ServiceTypeSecondaryArea,
+  Property,
+  PropertyServiceType
 ];

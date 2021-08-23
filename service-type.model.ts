@@ -5,6 +5,8 @@ import {ServiceTypeHour} from './service-type-hour.model';
 import {Area} from './area.model';
 import {ServiceTypePrimaryArea} from './service-type-primary-area.model';
 import {ServiceTypeSecondaryArea} from './service-type-secondary-area.model';
+import {PropertyServiceType} from './property-service-type.model';
+
 @Entity()
 export class ServiceType{
     @PrimaryGeneratedColumn()
@@ -39,7 +41,12 @@ export class ServiceType{
         onUpdate: 'CASCADE',
         })
     secondaryArea: ServiceTypeSecondaryArea[]; 
- 
+
+    @OneToMany(() => PropertyServiceType, propertyserviceType => propertyserviceType.serviceType, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+        })
+    propertyServiceType: PropertyServiceType[];
 
     @Column(() => Options)
     options: Options;
