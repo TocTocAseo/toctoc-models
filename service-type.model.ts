@@ -19,7 +19,7 @@ export class ServiceType{
 
     @Column({
         nullable: true,
-        type: 'double', precision: 8, scale: 2,
+        type: 'double', precision: 10, scale: 2,
         default: 0
     })
     price: number;

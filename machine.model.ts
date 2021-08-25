@@ -25,7 +25,7 @@ export class Machine{
     aditionalText: string;   
     @Column({
         nullable: false,
-        type: 'double', precision: 8, scale: 2
+        type: 'double', precision: 10, scale: 2
     })
     price: number;
     @Column() 

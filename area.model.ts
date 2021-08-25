@@ -42,7 +42,7 @@ export class Area{
     icon: string;
     @Column({
         nullable: true,
-        type: 'double', precision: 8, scale: 2,
+        type: 'double', precision: 10, scale: 2,
         default: 0
     })
     value: number;
