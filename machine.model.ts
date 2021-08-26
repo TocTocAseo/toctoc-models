@@ -3,6 +3,7 @@ import { Column,Entity,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
 import {Options} from './options.model';
 import {ServiceRentMachine} from './service-rent-machine.model';
 import {MachineDescriptionItem} from './machine-description-item.model';
+import {PropertyMachine} from './property-machine.model';
 @Entity()
 export class Machine{
     @PrimaryGeneratedColumn()
@@ -42,6 +43,12 @@ export class Machine{
         onUpdate: 'CASCADE',
       })
     machineDescriptionItem: MachineDescriptionItem[];
+
+    @OneToMany(() => PropertyMachine, propertyMachine => propertyMachine.property, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+    })
+    propertyMachine: PropertyMachine[];
 
     @Column(() => Options)
     options: Options;

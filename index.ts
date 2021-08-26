@@ -42,7 +42,7 @@ import { ServiceTypePrimaryArea } from './service-type-primary-area.model';
 import { ServiceTypeSecondaryArea } from './service-type-secondary-area.model';
 import { Property } from './property.model';
 import { PropertyServiceType } from './property-service-type.model';
-
+import { PropertyMachine } from './property-machine.model';
 export default [
   User,
   UserToken,
@@ -87,5 +87,6 @@ export default [
   ServiceTypePrimaryArea,
   ServiceTypeSecondaryArea,
   Property,
-  PropertyServiceType
+  PropertyServiceType,
+  PropertyMachine
 ];

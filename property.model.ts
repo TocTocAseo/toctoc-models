@@ -4,6 +4,7 @@ import {Options} from './options.model';
 import {ServiceArea} from './service-area.model';
 import { AreaDescriptionItem } from './area-description-item.model';
 import { PropertyServiceType } from './property-service-type.model';
+import { PropertyMachine } from './property-machine.model';
 
 @Entity()
 export class Property{
@@ -35,6 +36,13 @@ export class Property{
         onUpdate: 'CASCADE',
     })
     propertyServiceType: PropertyServiceType[];
+
+
+    @OneToMany(() => PropertyMachine, propertyMachine => propertyMachine.property, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+    })
+    propertyMachine: PropertyMachine[];
 
    /* @OneToMany(() => ServiceType, serviceType => serviceType.hours, {
         onDelete: 'CASCADE',
