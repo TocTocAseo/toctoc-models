@@ -5,7 +5,8 @@ import {ServiceArea} from './service-area.model';
 import { AreaDescriptionItem } from './area-description-item.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { PropertyMachine } from './property-machine.model';
-
+import { ServiceTypePrimaryArea } from './service-type-primary-area.model';
+import { ServiceTypeSecondaryArea } from './service-type-secondary-area.model';
 @Entity()
 export class Property{
     @PrimaryGeneratedColumn()
@@ -43,7 +44,18 @@ export class Property{
         onUpdate: 'CASCADE',
     })
     propertyMachine: PropertyMachine[];
+    
+    @OneToMany(() => ServiceTypePrimaryArea, primaryArea => primaryArea.property, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+        })
+    primaryArea: ServiceTypePrimaryArea[]; 
 
+    @OneToMany(() => ServiceTypeSecondaryArea, secondaryArea => secondaryArea.property, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+        })
+    secondaryArea: ServiceTypeSecondaryArea[];     
    /* @OneToMany(() => ServiceType, serviceType => serviceType.hours, {
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',

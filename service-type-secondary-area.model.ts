@@ -3,6 +3,7 @@ import { Column,Entity,OneToMany,ManyToOne,PrimaryGeneratedColumn } from 'typeor
 import {Options} from './options.model';
 import {ServiceType} from './service-type.model';
 import {Area} from './area.model';
+import {Property} from './property.model';
 @Entity()
 export class ServiceTypeSecondaryArea{
     @PrimaryGeneratedColumn()
@@ -21,6 +22,11 @@ export class ServiceTypeSecondaryArea{
     })
   area: Area; 
 
+  @ManyToOne(() => Property, property => property.secondaryArea, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  property: Property; 
     @Column(() => Options)
     options: Options;
 }
