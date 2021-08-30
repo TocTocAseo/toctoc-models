@@ -5,6 +5,7 @@ import { Options } from './options.model';
 import { UserSettingNotification } from './user-setting-notification.model';
 import { UserToken } from './user-token.model';
 import { UserNotification } from './user-notification.model';
+import { Service } from './service.model';
 import { UserAddress } from './user-address.model';
 @Entity()
 export class User implements BaseUser {
@@ -88,7 +89,14 @@ export class User implements BaseUser {
     onUpdate:'CASCADE'
   })
   address: UserAddress[];
-  
+
+  @OneToMany(()=>Service, service => service.user,{
+    onDelete:'CASCADE',
+    onUpdate:'CASCADE'
+  })
+  service: Service[];
+    
   @Column(() => Options)
   options: Options;
 }
+

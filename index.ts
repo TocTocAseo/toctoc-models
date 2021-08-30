@@ -18,6 +18,7 @@ import { AdminSettingNotification } from './admin-setting-notification.model';
 import { PaymentMethod } from './payment-method.model';
 import { SystemQuestion } from './system-question.model';
 import { Service } from './service.model';
+import { ServiceSchedule } from './service-schedule.model';
 import { Area } from './area.model';
 import { ServiceArea } from './service-area.model';
 import { Statuses } from './statuses.model';
@@ -64,6 +65,7 @@ export default [
   PaymentMethod,
   SystemQuestion,
   Service,
+  ServiceSchedule,
   Area,
   AreaDescriptionItem,
   ServiceArea,
