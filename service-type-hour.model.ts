@@ -1,7 +1,7 @@
 import { Column,Entity,OneToMany,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
-import {ServiceType} from './service-type.model';
+import {PropertyServiceType} from './property-service-type.model';
 
 
 @Entity()
@@ -10,11 +10,11 @@ export class ServiceTypeHour{
     id:number;
 
 
-    @ManyToOne(() => ServiceType, serviceType => serviceType.hours, {
+    @ManyToOne(() => PropertyServiceType, propertyServiceType => propertyServiceType.hours, {
       onDelete: 'CASCADE',
       onUpdate: 'CASCADE',
     })
-    serviceType: ServiceType; 
+  propertyServiceType: PropertyServiceType; 
 
     @Column({
       length: 10,

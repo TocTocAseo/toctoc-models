@@ -45,7 +45,7 @@ export class Property{
     })
     propertyMachine: PropertyMachine[];
     
-    @OneToMany(() => ServiceTypePrimaryArea, primaryArea => primaryArea.property, {
+    /* @OneToMany(() => ServiceTypePrimaryArea, primaryArea => primaryArea.property, {
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
         })
@@ -55,8 +55,8 @@ export class Property{
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
         })
-    secondaryArea: ServiceTypeSecondaryArea[];     
-   /* @OneToMany(() => ServiceType, serviceType => serviceType.hours, {
+    secondaryArea: ServiceTypeSecondaryArea[];      */
+   /* @OneToMany(() => ServiceType, serviceType =>  serviceType.hours, {
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
       })
