@@ -21,11 +21,11 @@ export class ServiceSchedule{
     @Column({})
     date: Date;    
 
-    @ManyToOne(() => Service, service => service.service, {
+    @ManyToOne(() => Service, service => service.serviceSchedule, {
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
       })
-    serviceSchedule: Service;
+      service: Service;
     
  
     @Column(() => Options)

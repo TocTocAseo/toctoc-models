@@ -18,7 +18,7 @@ export class PropertyServiceType{
         onUpdate: 'CASCADE',
       })
     property: Property; 
-z
+
     @ManyToOne(() => ServiceType, serviceType => serviceType.propertyServiceType, {
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',

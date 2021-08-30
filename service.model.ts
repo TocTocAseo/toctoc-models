@@ -11,11 +11,11 @@ export class Service{
     id:number;
 
 
-    @OneToMany(() => ServiceSchedule, serviceSchedule => serviceSchedule.serviceSchedule, {
+    @OneToMany(() => ServiceSchedule, serviceSchedule => serviceSchedule.service, {
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE',
         })
-        service: ServiceSchedule[]; 
+        serviceSchedule: ServiceSchedule[]; 
 
     @ManyToOne(() => PropertyServiceType, propertyServiceType => propertyServiceType.service, {
         onDelete: 'CASCADE',
