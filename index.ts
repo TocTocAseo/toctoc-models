@@ -20,7 +20,6 @@ import { SystemQuestion } from './system-question.model';
 import { Service } from './service.model';
 import { ServiceSchedule } from './service-schedule.model';
 import { Area } from './area.model';
-import { ServiceArea } from './service-area.model';
 import { Statuses } from './statuses.model';
 import { ServiceStatus } from './service-status.model';
 import { UserService } from './user-service.model';
@@ -68,7 +67,6 @@ export default [
   ServiceSchedule,
   Area,
   AreaDescriptionItem,
-  ServiceArea,
   Statuses,
   ServiceStatus,
   ServiceExtra,

@@ -1,7 +1,6 @@
 import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
-import {ServiceArea} from './service-area.model';
 import {Machine} from './machine.model';
 @Entity()
 export class MachineDescriptionItem{

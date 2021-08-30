@@ -1,7 +1,6 @@
 import { Column,Entity,OneToMany,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
-import {ServiceArea} from './service-area.model';
 import { AreaDescriptionItem } from './area-description-item.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { PropertyMachine } from './property-machine.model';

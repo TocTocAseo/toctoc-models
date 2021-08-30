@@ -1,7 +1,6 @@
 import { Column,Entity,OneToMany,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
 
 import {Options} from './options.model';
-import {ServiceArea} from './service-area.model';
 import { AreaDescriptionItem } from './area-description-item.model';
 import { ServiceTypeSecondaryArea } from './service-type-secondary-area.model';
 import { ServiceTypePrimaryArea } from './service-type-primary-area.model';
@@ -51,11 +50,7 @@ export class Area{
     })
     quantity: number;     
 
-    @OneToMany(() => ServiceArea, servicearea => servicearea.area, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
-    servicearea: ServiceArea[];
+
 
     @OneToMany(() => AreaDescriptionItem, areaDescriptionItem => areaDescriptionItem.area, {
         onDelete: 'CASCADE',
