@@ -1,5 +1,6 @@
 import { Column, Entity, OneToMany, PrimaryColumn } from 'typeorm';
 import { Options } from './options.model';
+import { SystemContactNumber } from './system-contact-number.model';
 import { SystemState } from './system-state.model';
 
 @Entity()
@@ -33,4 +34,7 @@ export class SystemCountry {
 
   @OneToMany(() => SystemState, state => state.country)
   states: SystemState[];
+
+  @OneToMany(() => SystemContactNumber, state => state.country)
+  phoneNumbers: SystemContactNumber[];
 }
