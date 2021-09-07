@@ -43,6 +43,7 @@ import { ServiceTypeSecondaryArea } from './service-type-secondary-area.model';
 import { Property } from './property.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { PropertyMachine } from './property-machine.model';
+import { SystemContactNumber } from './system-contact-number.model';
 export default [
   User,
   UserToken,
@@ -88,5 +89,6 @@ export default [
   ServiceTypeSecondaryArea,
   Property,
   PropertyServiceType,
-  PropertyMachine
+  PropertyMachine,
+  SystemContactNumber,
 ];

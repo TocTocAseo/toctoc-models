@@ -1,4 +1,10 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 import { Options } from './options.model';
 import { SystemState } from './system-state.model';
 import { UserAddress } from './user-address.model';
@@ -23,10 +29,9 @@ export class SystemCity {
   })
   state: SystemState;
 
-  @OneToMany(()=> UserAddress, address => address.city, {
+  @OneToMany(() => UserAddress, address => address.city, {
     onDelete: 'CASCADE',
-    onUpdate: 'CASCADE'
+    onUpdate: 'CASCADE',
   })
   address: UserAddress[];
- 
 }

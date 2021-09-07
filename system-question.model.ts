@@ -1,21 +1,21 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import {Options} from './options.model';
+import { Options } from './options.model';
 @Entity()
-export class SystemQuestion{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class SystemQuestion {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 500,
-    })
-    question: string;
+  @Column({
+    length: 500,
+  })
+  question: string;
 
-    @Column({
-        length: 1500,
-    })
-    answer: string;    
+  @Column({
+    length: 1500,
+  })
+  answer: string;
 
-    @Column(() => Options)
-    options: Options;
+  @Column(() => Options)
+  options: Options;
 }
