@@ -1,51 +1,65 @@
-import { Column,Entity,ManyToOne,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
-import {Options} from './options.model';
-import {Service} from './service.model';
-import {GiftMachine} from './gift-machine.model';
-import {GiftReinforcement} from './gift-reinforcement.model';
-import {GiftDiscount} from './gift-discount.model';
-import {UserServiceGift} from './user-service-gift.model';
+import { Options } from './options.model';
+import { GiftMachine } from './gift-machine.model';
+import { GiftReinforcement } from './gift-reinforcement.model';
+import { GiftDiscount } from './gift-discount.model';
+import { UserServiceGift } from './user-service-gift.model';
+import { PropertyServiceType } from './property-service-type.model';
+import { Property } from './property.model';
 @Entity()
-export class Gift{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class Gift {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 10,
-    })
-    hours: string;
+  @Column()
+  start: number;
 
-    @Column()
-    quantityServices: number;    
+  @Column()
+  end: number;
 
-    @ManyToOne(()=>Service, service => service.gift,{
-        onDelete:'CASCADE',
-        onUpdate:'CASCADE'
-    })
-    service: Service;
-    @OneToMany(()=>GiftMachine, giftMachine => giftMachine.gift,{
-        onDelete:'CASCADE',
-        onUpdate:'CASCADE'
-    })
-    giftMachine: GiftMachine[];
-    @OneToMany(()=>GiftReinforcement, giftReinforcement => giftReinforcement.gift,{
-        onDelete:'CASCADE',
-        onUpdate:'CASCADE'
-    })
-    giftReinforcement: GiftReinforcement[];
-    @OneToMany(()=>GiftDiscount, giftDiscount => giftDiscount.gift,{
-        onDelete:'CASCADE',
-        onUpdate:'CASCADE'
-    })
-    giftDiscount: GiftDiscount[];    
-   
-    @OneToMany(()=>UserServiceGift, userServiceGift => userServiceGift.gift,{
-        onDelete:'CASCADE',
-        onUpdate:'CASCADE'
-    })
-    userServiceGift: UserServiceGift[];    
+  @OneToMany(() => GiftMachine, giftMachine => giftMachine.gift, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  giftMachine: GiftMachine[];
 
-    @Column(() => Options)
-    options: Options;
+  @OneToMany(
+    () => GiftReinforcement,
+    giftReinforcement => giftReinforcement.gift,
+    {
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
+    }
+  )
+  giftReinforcement: GiftReinforcement[];
+
+  @OneToMany(() => GiftDiscount, giftDiscount => giftDiscount.gift, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  giftDiscount: GiftDiscount[];
+
+  @OneToMany(() => UserServiceGift, userServiceGift => userServiceGift.gift, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+    nullable: true,
+  })
+  userServiceGift: UserServiceGift[];
+
+  @ManyToOne(() => Property, property => property.gifts, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+    nullable: true,
+  })
+  property: Property;
+
+  @Column(() => Options)
+  options: Options;
 }

@@ -1,27 +1,36 @@
-import { Column,Entity,OneToMany,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  OneToMany,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
-import {Options} from './options.model';
-import {PropertyServiceType} from './property-service-type.model';
-import {Area} from './area.model';
-import {Property} from './property.model';
+import { Options } from './options.model';
+import { PropertyServiceType } from './property-service-type.model';
+import { Area } from './area.model';
+import { Property } from './property.model';
 @Entity()
-export class ServiceTypePrimaryArea{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class ServiceTypePrimaryArea {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @ManyToOne(() => PropertyServiceType, serviceType => serviceType.primaryArea, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
-    propertyServiceType: PropertyServiceType; 
- 
-    @ManyToOne(() => Area, area => area.primaryArea, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
-    area: Area; 
-  
+  @ManyToOne(
+    () => PropertyServiceType,
+    serviceType => serviceType.primaryArea,
+    {
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
+    }
+  )
+  propertyServiceType: PropertyServiceType;
 
-    @Column(() => Options)
-    options: Options;
+  @ManyToOne(() => Area, area => area.primaryArea, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  area: Area;
+
+  @Column(() => Options)
+  options: Options;
 }

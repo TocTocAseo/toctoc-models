@@ -1,33 +1,32 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import {Options} from './options.model';
-import {Service} from './service.model';
-import {Gift} from './gift.model';
+import { Options } from './options.model';
+import { Service } from './service.model';
+import { Gift } from './gift.model';
 @Entity()
-export class ServiceSchedule{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class ServiceSchedule {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 10,
-    })
-    open: string;
+  @Column({
+    length: 10,
+  })
+  open: string;
 
-    @Column({
-        length: 10,
-    })
-    close: string;    
+  @Column({
+    length: 10,
+  })
+  close: string;
 
-    @Column({})
-    date: Date;    
+  @Column({})
+  date: Date;
 
-    @ManyToOne(() => Service, service => service.serviceSchedule, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
-      service: Service;
-    
- 
-    @Column(() => Options)
-    options: Options;
+  @ManyToOne(() => Service, service => service.serviceSchedule, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  service: Service;
+
+  @Column(() => Options)
+  options: Options;
 }

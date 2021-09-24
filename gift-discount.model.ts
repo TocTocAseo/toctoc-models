@@ -1,22 +1,22 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import {Options} from './options.model';
-import {Gift} from './gift.model';
+import { Options } from './options.model';
+import { Gift } from './gift.model';
+import { DescribeImagesFilter } from 'aws-sdk/clients/ecr';
 @Entity()
-export class GiftDiscount{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class GiftDiscount {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 3,
-    })
-    discountPercent: string;
-    @ManyToOne(()=>Gift, gift => gift.giftMachine,{
-        onDelete:'CASCADE',
-        onUpdate:'CASCADE'
-    })
-    gift: Gift;  
-       
-    @Column(() => Options)
-    options: Options;    
+  @Column('double')
+  discountPercent: number;
+
+  @ManyToOne(() => Gift, gift => gift.giftMachine, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  gift: Gift;
+
+  @Column(() => Options)
+  options: Options;
 }

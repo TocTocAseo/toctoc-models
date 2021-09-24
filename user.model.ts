@@ -21,7 +21,7 @@ export class User implements BaseUser {
 
   @Column({
     length: 50,
-    nullable: true
+    nullable: true,
   })
   ocupation: string;
 
@@ -36,22 +36,22 @@ export class User implements BaseUser {
   password: string;
 
   @Column({
-    default: ''
+    default: '',
   })
   verificationCode: string;
-  
+
   @Column({ nullable: true })
   photoUrl: string;
 
   @Column({
     length: 30,
-    default: 'none'
+    default: 'none',
   })
   pet: string;
 
   @Column({
     length: 30,
-    default: 'none'
+    default: 'none',
   })
   phoneNumber: string;
 
@@ -61,7 +61,7 @@ export class User implements BaseUser {
   verifyAccount: boolean;
 
   @Column({
-    nullable: true
+    nullable: true,
   })
   birthday: Date;
 
@@ -77,26 +77,25 @@ export class User implements BaseUser {
 
   @OneToOne(() => UserSettingNotification, notif => notif.user)
   notificationSettings: UserSettingNotification;
-  
-  @OneToMany(()=>UserNotification, notifications => notifications.user,{
-    onDelete:'CASCADE',
-    onUpdate:'CASCADE'
+
+  @OneToMany(() => UserNotification, notifications => notifications.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
   })
   notifications: UserNotification[];
 
-  @OneToMany(()=>UserAddress, address => address.user,{
-    onDelete:'CASCADE',
-    onUpdate:'CASCADE'
+  @OneToMany(() => UserAddress, address => address.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
   })
   address: UserAddress[];
 
-  @OneToMany(()=>Service, service => service.user,{
-    onDelete:'CASCADE',
-    onUpdate:'CASCADE'
+  @OneToMany(() => Service, service => service.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
   })
   service: Service[];
-    
+
   @Column(() => Options)
   options: Options;
 }
-

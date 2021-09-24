@@ -1,55 +1,82 @@
-import { Column,Entity,OneToMany,PrimaryGeneratedColumn } from 'typeorm';
+import {
+  AfterLoad,
+  Column,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
-import {Options} from './options.model';
-import {ServiceRentMachine} from './service-rent-machine.model';
-import {MachineDescriptionItem} from './machine-description-item.model';
-import {PropertyMachine} from './property-machine.model';
+import { Options } from './options.model';
+import { ServiceRentMachine } from './service-rent-machine.model';
+import { MachineDescriptionItem } from './machine-description-item.model';
+import { PropertyMachine } from './property-machine.model';
 @Entity()
-export class Machine{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class Machine {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 150,
-    })
-    name: string;
+  @Column({
+    length: 150,
+  })
+  name: string;
 
-    @Column({
-        length: 400,
-    })
-    description: string;    
+  @Column({
+    length: 400,
+  })
+  description: string;
 
-    @Column({
-        length: 200,
-        nullable: true
-    })
-    aditionalText: string;   
-    @Column({
-        nullable: false,
-        type: 'double', precision: 10, scale: 2
-    })
-    price: number;
-    @Column() 
-    photoUrl: string;   
+  @Column({
+    length: 200,
+    nullable: true,
+  })
+  aditionalText: string;
 
-    @OneToMany(() => ServiceRentMachine, serviceRentMachine => serviceRentMachine.machine, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-    })
-    serviceRentMachine: ServiceRentMachine[];
+  @Column({
+    nullable: false,
+    type: 'double',
+    precision: 10,
+    scale: 2,
+  })
+  price: number;
 
-    @OneToMany(() => MachineDescriptionItem, machineDescriptionItem => machineDescriptionItem.machine, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
-    machineDescriptionItem: MachineDescriptionItem[];
+  @Column()
+  photoUrl: string;
 
-    @OneToMany(() => PropertyMachine, propertyMachine => propertyMachine.property, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-    })
-    propertyMachine: PropertyMachine[];
+  @OneToMany(
+    () => ServiceRentMachine,
+    serviceRentMachine => serviceRentMachine.machine,
+    {
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
+    }
+  )
+  serviceRentMachine: ServiceRentMachine[];
 
-    @Column(() => Options)
-    options: Options;
+  @OneToMany(
+    () => MachineDescriptionItem,
+    machineDescriptionItem => machineDescriptionItem.machine,
+    {
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
+    }
+  )
+  machineDescriptionItem: MachineDescriptionItem[];
+
+  @OneToMany(
+    () => PropertyMachine,
+    propertyMachine => propertyMachine.property,
+    {
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
+    }
+  )
+  propertyMachine: PropertyMachine[];
+
+  @Column(() => Options)
+  options: Options;
+
+  @AfterLoad()
+  setPhotoUrl() {
+    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.photoUrl}`;
+  }
 }
