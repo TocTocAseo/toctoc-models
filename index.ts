@@ -44,6 +44,7 @@ import { Property } from './property.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { PropertyMachine } from './property-machine.model';
 import { SystemContactNumber } from './system-contact-number.model';
+import { SystemCityDistrict } from './system-city-district.model';
 export default [
   User,
   UserToken,
@@ -91,4 +92,5 @@ export default [
   PropertyServiceType,
   PropertyMachine,
   SystemContactNumber,
+  SystemCityDistrict,
 ];

@@ -6,6 +6,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Options } from './options.model';
+import { SystemCityDistrict } from './system-city-district.model';
 import { SystemState } from './system-state.model';
 import { UserAddress } from './user-address.model';
 //import { UserAdminbo } from './user-adminbo.model';
@@ -22,6 +23,9 @@ export class SystemCity {
 
   @Column(() => Options)
   options: Options;
+
+  @OneToMany(() => SystemCityDistrict, item => item.city)
+  districts: SystemCityDistrict[];
 
   @ManyToOne(() => SystemState, state => state.cities, {
     onDelete: 'CASCADE',
