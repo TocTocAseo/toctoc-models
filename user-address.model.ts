@@ -17,11 +17,6 @@ export class UserAddress {
   @Column({
     length: 50,
   })
-  locality: string;
-
-  @Column({
-    length: 50,
-  })
   neighborhood: string;
 
   @Column({
