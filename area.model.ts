@@ -88,9 +88,9 @@ export class Area {
   @Column(() => Options)
   options: Options;
 
-  @AfterLoad()
-  setPhotoUrl() {
-    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.photoUrl}`;
-    this.icon = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.icon}`;
-  }
+  //@AfterLoad()
+  // setPhotoUrl() {
+  //   this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.photoUrl}`;
+  //   this.icon = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.icon}`;
+  // }
 }

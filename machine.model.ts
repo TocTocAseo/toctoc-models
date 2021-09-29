@@ -75,8 +75,8 @@ export class Machine {
   @Column(() => Options)
   options: Options;
 
-  @AfterLoad()
-  setPhotoUrl() {
-    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.photoUrl}`;
-  }
+  // @AfterLoad()
+  // setPhotoUrl() {
+  //   this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.photoUrl}`;
+  // }
 }
