@@ -18,6 +18,15 @@ export class PropertyServiceType {
   @PrimaryGeneratedColumn()
   id: number;
 
+  @Column({
+    nullable: true,
+    type: 'double',
+    precision: 10,
+    scale: 2,
+    default: 0,
+  })
+  price: number;
+
   @ManyToOne(() => Property, property => property.propertyServiceType, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',

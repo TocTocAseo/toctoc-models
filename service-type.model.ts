@@ -21,15 +21,6 @@ export class ServiceType {
   })
   name: string;
 
-  @Column({
-    nullable: true,
-    type: 'double',
-    precision: 10,
-    scale: 2,
-    default: 0,
-  })
-  price: number;
-
   @OneToMany(
     () => PropertyServiceType,
     propertyserviceType => propertyserviceType.serviceType,
