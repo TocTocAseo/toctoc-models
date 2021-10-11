@@ -7,12 +7,10 @@ import {
 } from 'typeorm';
 
 import { Options } from './options.model';
-import { AreaDescriptionItem } from './area-description-item.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { PropertyMachine } from './property-machine.model';
-import { ServiceTypePrimaryArea } from './service-type-primary-area.model';
-import { ServiceTypeSecondaryArea } from './service-type-secondary-area.model';
 import { Gift } from './gift.model';
+import { Order } from './order.model';
 @Entity()
 export class Property {
   @PrimaryGeneratedColumn()
@@ -60,6 +58,12 @@ export class Property {
 
   @OneToMany(() => Gift, gift => gift.property)
   gifts: Gift[];
+
+  @OneToMany(() => Order, item => item.property, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orders: Order[];
 
   @Column(() => Options)
   options: Options;

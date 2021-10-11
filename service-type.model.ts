@@ -10,6 +10,7 @@ import { Options } from './options.model';
 import { Area } from './area.model';
 
 import { PropertyServiceType } from './property-service-type.model';
+import { Order } from './order.model';
 
 @Entity()
 export class ServiceType {
@@ -30,6 +31,12 @@ export class ServiceType {
     }
   )
   propertyServiceType: PropertyServiceType[];
+
+  @OneToMany(() => Order, item => item.service, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orders: Order[];
 
   @Column(() => Options)
   options: Options;

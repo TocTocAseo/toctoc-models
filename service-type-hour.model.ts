@@ -25,14 +25,14 @@ export class ServiceTypeHour {
   propertyServiceType: PropertyServiceType;
 
   @Column({
-    length: 10,
+    default: 0,
   })
-  open: string;
+  open: number;
 
   @Column({
-    length: 10,
+    default: 0,
   })
-  close: string;
+  close: number;
 
   @Column(() => Options)
   options: Options;

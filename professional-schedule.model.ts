@@ -1,32 +1,32 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import {Options} from './options.model';
-import {Professional} from './professional.model';
+import { Options } from './options.model';
+import { Professional } from './professional.model';
 
 @Entity()
-export class ProfessionalSchedule{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class ProfessionalSchedule {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column()
-    day: number;
-    
-    @Column({
-        length: 10,
-    })
-    hourInit: string;
+  @Column()
+  day: number;
 
-    @Column({
-        length: 10,
-    })
-    hourEnd: string;    
+  @Column({
+    default: 0,
+  })
+  hourInit: number;
 
-    @ManyToOne(()=> Professional, professional => professional.schedule,{
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE'
-    })
-    professional: Professional;
+  @Column({
+    default: 0,
+  })
+  hourEnd: number;
 
-    @Column(() => Options)
-    options: Options;
+  @ManyToOne(() => Professional, professional => professional.schedule, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  professional: Professional;
+
+  @Column(() => Options)
+  options: Options;
 }

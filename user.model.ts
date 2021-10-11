@@ -7,6 +7,8 @@ import { UserToken } from './user-token.model';
 import { UserNotification } from './user-notification.model';
 import { Service } from './service.model';
 import { UserAddress } from './user-address.model';
+import { Order } from './order.model';
+import { Payment } from './payment.model';
 @Entity()
 export class User implements BaseUser {
   @PrimaryColumn({
@@ -95,6 +97,18 @@ export class User implements BaseUser {
     onUpdate: 'CASCADE',
   })
   service: Service[];
+
+  @OneToMany(() => Order, item => item.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orders: Order[];
+
+  @OneToMany(() => Payment, item => item.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  payments: Payment[];
 
   @Column(() => Options)
   options: Options;

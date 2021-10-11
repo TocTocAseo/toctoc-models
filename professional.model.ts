@@ -5,6 +5,7 @@ import { ProfessionalSettingNotification } from './professional-setting-notifica
 import { ProfessionalToken } from './professional-token.model';
 import { ProfessionalNotification } from './professional-notification.model';
 import { ProfessionalSchedule } from './professional-schedule.model';
+import { Order } from './order.model';
 
 @Entity()
 export class Professional {
@@ -42,12 +43,12 @@ export class Professional {
   photoUrl: string;
 
   @Column({
-    length: 800
+    length: 800,
   })
   skill: string;
 
   @Column({
-    length: 30
+    length: 30,
   })
   phoneNumber: string;
 
@@ -58,16 +59,15 @@ export class Professional {
 
   @Column({
     default: 'none',
-    length: 250
+    length: 250,
   })
   pdfProsecutor: string;
 
   @Column({
     default: 'none',
-    length: 250
+    length: 250,
   })
-  pdfCV: string;  
-
+  pdfCV: string;
 
   @Column({
     type: 'enum',
@@ -76,23 +76,36 @@ export class Professional {
   })
   type: AccountType;
 
-  @OneToMany(() => ProfessionalToken, professionalToken => professionalToken.professional)
+  @OneToMany(
+    () => ProfessionalToken,
+    professionalToken => professionalToken.professional
+  )
   tokens: ProfessionalToken[];
 
-  @OneToMany(()=>ProfessionalNotification, professionalNotification => professionalNotification.professional,{
-    onDelete:'CASCADE',
-    onUpdate:'CASCADE'
-  })
+  @OneToMany(
+    () => ProfessionalNotification,
+    professionalNotification => professionalNotification.professional,
+    {
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
+    }
+  )
   notifications: ProfessionalNotification[];
 
   @OneToOne(() => ProfessionalSettingNotification, notif => notif.professional)
   notificationSettings: ProfessionalSettingNotification;
- 
-  @OneToMany(()=>ProfessionalSchedule, schedule => schedule.professional,{
-    onDelete:'CASCADE',
-    onUpdate:'CASCADE'
+
+  @OneToMany(() => ProfessionalSchedule, schedule => schedule.professional, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
   })
   schedule: ProfessionalSchedule[];
+
+  @OneToMany(() => Order, item => item.professional, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orders: Order[];
 
   @Column(() => Options)
   options: Options;

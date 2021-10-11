@@ -4,6 +4,7 @@ import { Options } from './options.model';
 import { User } from './user.model';
 import { SystemCity } from './system-city.model';
 import { SystemCityDistrict } from './system-city-district.model';
+import { Order } from './order.model';
 @Entity()
 export class UserAddress {
   @PrimaryGeneratedColumn()
@@ -76,6 +77,12 @@ export class UserAddress {
     onUpdate: 'CASCADE',
   })
   district: SystemCityDistrict;
+
+  @ManyToOne(() => Order, item => item.address, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orders: Order;
 
   @Column(() => Options)
   options: Options;
