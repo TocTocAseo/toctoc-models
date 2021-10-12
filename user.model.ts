@@ -1,4 +1,11 @@
-import { Column, Entity, OneToMany, OneToOne, PrimaryColumn } from 'typeorm';
+import {
+  AfterLoad,
+  Column,
+  Entity,
+  OneToMany,
+  OneToOne,
+  PrimaryColumn,
+} from 'typeorm';
 import { BaseUser } from '../../api/interfaces/base-user.interface';
 import { AccountType } from '../enums/account-type.enum';
 import { Options } from './options.model';
@@ -112,4 +119,9 @@ export class User implements BaseUser {
 
   @Column(() => Options)
   options: Options;
+
+  @AfterLoad()
+  setPhotoUrl() {
+    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_USER}/${this.photoUrl}`;
+  }
 }

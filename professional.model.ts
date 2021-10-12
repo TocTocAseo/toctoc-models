@@ -1,4 +1,11 @@
-import { Column, Entity, OneToMany, OneToOne, PrimaryColumn } from 'typeorm';
+import {
+  AfterLoad,
+  Column,
+  Entity,
+  OneToMany,
+  OneToOne,
+  PrimaryColumn,
+} from 'typeorm';
 import { AccountType } from '../enums/account-type.enum';
 import { Options } from './options.model';
 import { ProfessionalSettingNotification } from './professional-setting-notification.model';
@@ -109,4 +116,9 @@ export class Professional {
 
   @Column(() => Options)
   options: Options;
+
+  @AfterLoad()
+  setPhotoUrl() {
+    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_PROFESSIONAL}/${this.photoUrl}`;
+  }
 }
