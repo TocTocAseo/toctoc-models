@@ -38,6 +38,33 @@ export class Order {
   tip: number;
 
   @Column({
+    nullable: true,
+    type: 'double',
+    precision: 10,
+    scale: 2,
+    default: 0,
+  })
+  total: number;
+
+  @Column({
+    nullable: true,
+    type: 'double',
+    precision: 10,
+    scale: 2,
+    default: 0,
+  })
+  discount: number;
+
+  @Column({
+    nullable: true,
+    type: 'double',
+    precision: 10,
+    scale: 2,
+    default: 0,
+  })
+  couponValue: number;
+
+  @Column({
     type: 'enum',
     enum: PaymentStatus,
     default: PaymentStatus.Pending,
