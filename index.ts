@@ -47,6 +47,8 @@ import { SystemContactNumber } from './system-contact-number.model';
 import { SystemCityDistrict } from './system-city-district.model';
 import { Order } from './order.model';
 import { Payment } from './payment.model';
+import { Coupon } from './coupon.model';
+import { CouponUser } from './coupon-user.model';
 export default [
   User,
   UserToken,
@@ -97,4 +99,6 @@ export default [
   SystemCityDistrict,
   Order,
   Payment,
+  Coupon,
+  CouponUser,
 ];

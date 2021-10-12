@@ -16,6 +16,8 @@ import { Service } from './service.model';
 import { UserAddress } from './user-address.model';
 import { Order } from './order.model';
 import { Payment } from './payment.model';
+import { Coupon } from './coupon.model';
+import { CouponUser } from './coupon-user.model';
 @Entity()
 export class User implements BaseUser {
   @PrimaryColumn({
@@ -116,6 +118,12 @@ export class User implements BaseUser {
     onUpdate: 'CASCADE',
   })
   payments: Payment[];
+
+  @OneToMany(() => CouponUser, item => item.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  couponUsers: CouponUser[];
 
   @Column(() => Options)
   options: Options;

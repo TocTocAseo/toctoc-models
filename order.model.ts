@@ -6,7 +6,9 @@ import {
   OneToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { OrderType } from '../enums/order-type.enum';
 import { PaymentStatus } from '../enums/payment-status.enum';
+import { Coupon } from './coupon.model';
 import { Machine } from './machine.model';
 import { Options } from './options.model';
 import { Payment } from './payment.model';
@@ -27,11 +29,27 @@ export class Order {
   comments: string;
 
   @Column({
+    nullable: true,
+    type: 'double',
+    precision: 10,
+    scale: 2,
+    default: 0,
+  })
+  tip: number;
+
+  @Column({
     type: 'enum',
     enum: PaymentStatus,
     default: PaymentStatus.Pending,
   })
   paymentStatus: PaymentStatus;
+
+  @Column({
+    type: 'enum',
+    enum: OrderType,
+    default: OrderType.Cleaning,
+  })
+  type: OrderType;
 
   @ManyToOne(() => Professional, professional => professional.orders, {
     onDelete: 'CASCADE',
@@ -74,6 +92,12 @@ export class Order {
     onUpdate: 'CASCADE',
   })
   payment: Payment;
+
+  @ManyToOne(() => Coupon, item => item.orders, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  coupon: Coupon;
 
   @Column(() => Options)
   options: Options;

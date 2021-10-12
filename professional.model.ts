@@ -83,6 +83,11 @@ export class Professional {
   })
   type: AccountType;
 
+  @Column({
+    default: 5,
+  })
+  rate: number;
+
   @OneToMany(
     () => ProfessionalToken,
     professionalToken => professionalToken.professional
