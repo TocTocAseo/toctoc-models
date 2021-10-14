@@ -14,6 +14,7 @@ import { Machine } from './machine.model';
 import { Options } from './options.model';
 import { OrderActivity } from './order-activity.model';
 import { OrderExtra } from './order-extra.model';
+import { OrderGift } from './order-gift.model';
 import { OrderPrimaryArea } from './order-primary-area.model';
 import { OrderSecondaryArea } from './order-secondary-area.model';
 import { Payment } from './payment.model';
@@ -164,11 +165,11 @@ export class Order {
   })
   activities: OrderActivity[];
 
-  @OneToMany(() => Gift, item => item.order, {
+  @OneToMany(() => OrderGift, item => item.order, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  gifts: Gift[];
+  gifts: OrderGift[];
 
   @Column(() => Options)
   options: Options;

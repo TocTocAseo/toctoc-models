@@ -44,6 +44,7 @@ import { Suborder } from './suborder.model';
 import { Activity } from './activity.model';
 import { ActivityProperty } from './activity-property.model';
 import { OrderActivity } from './order-activity.model';
+import { OrderGift } from './order-gift.model';
 export default [
   User,
   UserToken,
@@ -92,4 +93,5 @@ export default [
   Activity,
   ActivityProperty,
   OrderActivity,
+  OrderGift,
 ];

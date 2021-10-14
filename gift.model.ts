@@ -11,6 +11,7 @@ import { GiftMachine } from './gift-machine.model';
 import { GiftDiscount } from './gift-discount.model';
 import { Property } from './property.model';
 import { Order } from './order.model';
+import { OrderGift } from './order-gift.model';
 @Entity()
 export class Gift {
   @PrimaryGeneratedColumn()
@@ -41,12 +42,12 @@ export class Gift {
   })
   property: Property;
 
-  @ManyToOne(() => Order, item => item.gifts, {
+  @OneToMany(() => OrderGift, item => item.gift, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
     nullable: true,
   })
-  order: Order;
+  orderGifts: OrderGift[];
 
   @Column(() => Options)
   options: Options;
