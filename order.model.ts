@@ -9,8 +9,10 @@ import {
 import { OrderType } from '../enums/order-type.enum';
 import { PaymentStatus } from '../enums/payment-status.enum';
 import { Coupon } from './coupon.model';
+import { Gift } from './gift.model';
 import { Machine } from './machine.model';
 import { Options } from './options.model';
+import { OrderActivity } from './order-activity.model';
 import { OrderExtra } from './order-extra.model';
 import { OrderPrimaryArea } from './order-primary-area.model';
 import { OrderSecondaryArea } from './order-secondary-area.model';
@@ -68,6 +70,13 @@ export class Order {
     default: 0,
   })
   couponValue: number;
+
+  @Column({
+    nullable: true,
+    type: 'double',
+    default: 0,
+  })
+  meters: number;
 
   @Column({
     type: 'enum',
@@ -148,6 +157,18 @@ export class Order {
     onUpdate: 'CASCADE',
   })
   propertyServiceTypes: PropertyServiceType;
+
+  @OneToMany(() => OrderActivity, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  activities: OrderActivity[];
+
+  @OneToMany(() => Gift, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  gifts: Gift[];
 
   @Column(() => Options)
   options: Options;

@@ -10,6 +10,7 @@ import { Options } from './options.model';
 import { GiftMachine } from './gift-machine.model';
 import { GiftDiscount } from './gift-discount.model';
 import { Property } from './property.model';
+import { Order } from './order.model';
 @Entity()
 export class Gift {
   @PrimaryGeneratedColumn()
@@ -39,6 +40,13 @@ export class Gift {
     nullable: true,
   })
   property: Property;
+
+  @ManyToOne(() => Order, item => item.gifts, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+    nullable: true,
+  })
+  order: Order;
 
   @Column(() => Options)
   options: Options;

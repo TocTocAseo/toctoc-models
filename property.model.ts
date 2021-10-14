@@ -11,6 +11,7 @@ import { PropertyServiceType } from './property-service-type.model';
 import { PropertyMachine } from './property-machine.model';
 import { Gift } from './gift.model';
 import { Order } from './order.model';
+import { ActivityProperty } from './activity-property.model';
 @Entity()
 export class Property {
   @PrimaryGeneratedColumn()
@@ -55,6 +56,12 @@ export class Property {
     }
   )
   propertyMachine: PropertyMachine[];
+
+  @OneToMany(() => ActivityProperty, item => item.property, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  activityProperties: ActivityProperty[];
 
   @OneToMany(() => Gift, gift => gift.property)
   gifts: Gift[];

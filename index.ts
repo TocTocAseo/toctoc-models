@@ -41,6 +41,9 @@ import { OrderPrimaryArea } from './order-primary-area.model';
 import { OrderSecondaryArea } from './order-secondary-area.model';
 import { SuborderStatus } from './suborder-status.model';
 import { Suborder } from './suborder.model';
+import { Activity } from './activity.model';
+import { ActivityProperty } from './activity-property.model';
+import { OrderActivity } from './order-activity.model';
 export default [
   User,
   UserToken,
@@ -86,4 +89,7 @@ export default [
   OrderSecondaryArea,
   SuborderStatus,
   Suborder,
+  Activity,
+  ActivityProperty,
+  OrderActivity,
 ];
