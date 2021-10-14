@@ -59,12 +59,6 @@ export class Property {
   @OneToMany(() => Gift, gift => gift.property)
   gifts: Gift[];
 
-  @OneToMany(() => Order, item => item.property, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  orders: Order[];
-
   @Column(() => Options)
   options: Options;
 }

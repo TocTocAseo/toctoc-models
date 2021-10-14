@@ -9,9 +9,8 @@ import {
 
 import { Options } from './options.model';
 import { AreaDescriptionItem } from './area-description-item.model';
-import { ServiceTypeSecondaryArea } from './service-type-secondary-area.model';
-import { ServiceTypePrimaryArea } from './service-type-primary-area.model';
-// import { AreaDescriptionItem } from './area-description-item.model';
+import { OrderPrimaryArea } from './order-primary-area.model';
+import { OrderSecondaryArea } from './order-secondary-area.model';
 @Entity()
 export class Area {
   @PrimaryGeneratedColumn()
@@ -26,6 +25,7 @@ export class Area {
     length: 400,
   })
   description: string;
+
   @Column({
     length: 200,
     nullable: true,
@@ -37,6 +37,7 @@ export class Area {
     default: 'no',
   })
   aditionalArea: string;
+
   @Column({
     length: 250,
   })
@@ -46,6 +47,7 @@ export class Area {
     length: 250,
   })
   icon: string;
+
   @Column({
     nullable: true,
     type: 'double',
@@ -54,6 +56,7 @@ export class Area {
     default: 0,
   })
   value: number;
+
   @Column({
     default: 0,
   })
@@ -69,28 +72,24 @@ export class Area {
   )
   areaDescriptionItem: AreaDescriptionItem[];
 
-  @OneToMany(
-    () => ServiceTypeSecondaryArea,
-    secondaryArea => secondaryArea.area,
-    {
-      onDelete: 'CASCADE',
-      onUpdate: 'CASCADE',
-    }
-  )
-  secondaryArea: ServiceTypePrimaryArea[];
-
-  @OneToMany(() => ServiceTypePrimaryArea, primaryArea => primaryArea.area, {
+  @OneToMany(() => OrderSecondaryArea, secondaryArea => secondaryArea.area, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  primaryArea: ServiceTypePrimaryArea[];
+  secondaryArea: OrderSecondaryArea[];
+
+  @OneToMany(() => OrderPrimaryArea, primaryArea => primaryArea.area, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  primaryArea: OrderPrimaryArea[];
 
   @Column(() => Options)
   options: Options;
 
-  //@AfterLoad()
-  // setPhotoUrl() {
-  //   this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.photoUrl}`;
-  //   this.icon = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.icon}`;
-  // }
+  @AfterLoad()
+  setPhotoUrl() {
+    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_AREAS}/${this.photoUrl}`;
+    this.icon = `${process.env.AWS_BUCKET}/${process.env.AWS_AREAS}/${this.icon}`;
+  }
 }

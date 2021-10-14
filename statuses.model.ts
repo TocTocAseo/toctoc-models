@@ -1,22 +1,18 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import {Options} from './options.model';
-import {ServiceStatus} from './service-status.model';
+import { Options } from './options.model';
+import { SuborderStatus } from './suborder-status.model';
 
 @Entity()
-export class Statuses{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class Statuses {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 22,
-    })
-    name: string;
-    @ManyToOne(() => ServiceStatus, serviceStatus => serviceStatus.status, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
-      serviceStatus: ServiceStatus; 
-    @Column(() => Options)
-    options: Options;
+  @Column({
+    length: 22,
+  })
+  name: string;
+
+  @Column(() => Options)
+  options: Options;
 }

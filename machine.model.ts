@@ -7,7 +7,6 @@ import {
 } from 'typeorm';
 
 import { Options } from './options.model';
-import { ServiceRentMachine } from './service-rent-machine.model';
 import { MachineDescriptionItem } from './machine-description-item.model';
 import { PropertyMachine } from './property-machine.model';
 import { Order } from './order.model';
@@ -42,16 +41,6 @@ export class Machine {
 
   @Column()
   photoUrl: string;
-
-  @OneToMany(
-    () => ServiceRentMachine,
-    serviceRentMachine => serviceRentMachine.machine,
-    {
-      onDelete: 'CASCADE',
-      onUpdate: 'CASCADE',
-    }
-  )
-  serviceRentMachine: ServiceRentMachine[];
 
   @OneToMany(
     () => MachineDescriptionItem,

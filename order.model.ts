@@ -11,10 +11,15 @@ import { PaymentStatus } from '../enums/payment-status.enum';
 import { Coupon } from './coupon.model';
 import { Machine } from './machine.model';
 import { Options } from './options.model';
+import { OrderExtra } from './order-extra.model';
+import { OrderPrimaryArea } from './order-primary-area.model';
+import { OrderSecondaryArea } from './order-secondary-area.model';
 import { Payment } from './payment.model';
 import { Professional } from './professional.model';
+import { PropertyServiceType } from './property-service-type.model';
 import { Property } from './property.model';
 import { ServiceType } from './service-type.model';
+import { Suborder } from './suborder.model';
 import { UserAddress } from './user-address.model';
 import { User } from './user.model';
 
@@ -96,18 +101,6 @@ export class Order {
   })
   address: UserAddress;
 
-  @ManyToOne(() => ServiceType, item => item.orders, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  service: ServiceType;
-
-  @ManyToOne(() => Property, item => item.orders, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  property: Property;
-
   @ManyToOne(() => Machine, item => item.orders, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
@@ -125,6 +118,36 @@ export class Order {
     onUpdate: 'CASCADE',
   })
   coupon: Coupon;
+
+  @OneToMany(() => Suborder, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  suborders: Suborder[];
+
+  @OneToMany(() => OrderExtra, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orderExtras: OrderExtra[];
+
+  @OneToMany(() => OrderPrimaryArea, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orderPrimaryAreas: OrderPrimaryArea[];
+
+  @OneToMany(() => OrderSecondaryArea, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orderSecondaryAreas: OrderSecondaryArea[];
+
+  @ManyToOne(() => PropertyServiceType, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  propertyServiceTypes: PropertyServiceType;
 
   @Column(() => Options)
   options: Options;

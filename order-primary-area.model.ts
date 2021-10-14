@@ -9,21 +9,18 @@ import {
 import { Options } from './options.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { Area } from './area.model';
-import { Property } from './property.model';
+import { Order } from './order.model';
+
 @Entity()
-export class ServiceTypePrimaryArea {
+export class OrderPrimaryArea {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(
-    () => PropertyServiceType,
-    serviceType => serviceType.primaryArea,
-    {
-      onDelete: 'CASCADE',
-      onUpdate: 'CASCADE',
-    }
-  )
-  propertyServiceType: PropertyServiceType;
+  @ManyToOne(() => Order, item => item.orderPrimaryAreas, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  order: Order;
 
   @ManyToOne(() => Area, area => area.primaryArea, {
     onDelete: 'CASCADE',

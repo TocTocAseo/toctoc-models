@@ -32,12 +32,6 @@ export class ServiceType {
   )
   propertyServiceType: PropertyServiceType[];
 
-  @OneToMany(() => Order, item => item.service, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  orders: Order[];
-
   @Column(() => Options)
   options: Options;
 }
