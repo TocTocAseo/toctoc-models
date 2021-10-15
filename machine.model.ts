@@ -73,6 +73,6 @@ export class Machine {
 
   @AfterLoad()
   setPhotoUrl() {
-    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_SYSTEM}/${this.photoUrl}`;
+    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_MACHINE}/${this.photoUrl}`;
   }
 }

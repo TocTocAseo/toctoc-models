@@ -4,6 +4,7 @@ import {
   OneToMany,
   ManyToOne,
   PrimaryGeneratedColumn,
+  AfterLoad,
 } from 'typeorm';
 
 import { Options } from './options.model';
@@ -68,4 +69,9 @@ export class Property {
 
   @Column(() => Options)
   options: Options;
+
+  @AfterLoad()
+  setPhotoUrl() {
+    this.photoUrl = `${process.env.AWS_BUCKET}/${process.env.AWS_PROPERTY}/${this.photoUrl}`;
+  }
 }
