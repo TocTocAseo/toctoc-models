@@ -10,6 +10,7 @@ import { Options } from './options.model';
 import { Property } from './property.model';
 import { ServiceType } from './service-type.model';
 import { Order } from './order.model';
+import { ServiceTypeHour } from './service-type-hour.model';
 @Entity()
 export class PropertyServiceType {
   @PrimaryGeneratedColumn()
@@ -39,6 +40,16 @@ export class PropertyServiceType {
     }
   )
   serviceType: ServiceType;
+
+  @OneToMany(
+    () => ServiceTypeHour,
+    serviceType => serviceType.propertyServiceType,
+    {
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE',
+    }
+  )
+  hours: ServiceTypeHour[];
 
   @OneToMany(() => Order, item => item.propertyServiceTypes, {
     onDelete: 'CASCADE',

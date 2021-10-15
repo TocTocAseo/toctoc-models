@@ -45,6 +45,7 @@ import { Activity } from './activity.model';
 import { ActivityProperty } from './activity-property.model';
 import { OrderActivity } from './order-activity.model';
 import { OrderGift } from './order-gift.model';
+import { ServiceTypeHour } from './service-type-hour.model';
 export default [
   User,
   UserToken,
@@ -94,4 +95,5 @@ export default [
   ActivityProperty,
   OrderActivity,
   OrderGift,
+  ServiceTypeHour,
 ];
