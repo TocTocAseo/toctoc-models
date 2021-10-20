@@ -11,6 +11,7 @@ import { Options } from './options.model';
 import { AreaDescriptionItem } from './area-description-item.model';
 import { OrderPrimaryArea } from './order-primary-area.model';
 import { OrderSecondaryArea } from './order-secondary-area.model';
+import { PropertyServiceArea } from './property-service-area.model';
 @Entity()
 export class Area {
   @PrimaryGeneratedColumn()
@@ -83,6 +84,12 @@ export class Area {
     onUpdate: 'CASCADE',
   })
   primaryArea: OrderPrimaryArea[];
+
+  @OneToMany(() => PropertyServiceArea, item => item.area, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  propertyServiceArea: PropertyServiceArea[];
 
   @Column(() => Options)
   options: Options;
