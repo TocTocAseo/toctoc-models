@@ -12,6 +12,7 @@ import { GiftDiscount } from './gift-discount.model';
 import { Property } from './property.model';
 import { Order } from './order.model';
 import { OrderGift } from './order-gift.model';
+import { GiftReinforcement } from './gift-reinforcement.model';
 @Entity()
 export class Gift {
   @PrimaryGeneratedColumn()
@@ -48,6 +49,13 @@ export class Gift {
     nullable: true,
   })
   orderGifts: OrderGift[];
+
+  @OneToMany(() => GiftReinforcement, item => item.gift, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+    nullable: true,
+  })
+  giftReinforcement: GiftReinforcement[];
 
   @Column(() => Options)
   options: Options;

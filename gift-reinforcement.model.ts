@@ -12,6 +12,12 @@ export class GiftReinforcement {
   })
   hours: string;
 
+  @ManyToOne(() => Gift, item => item.giftReinforcement, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  gift: Gift;
+
   @Column(() => Options)
   options: Options;
 }
