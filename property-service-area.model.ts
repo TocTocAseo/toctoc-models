@@ -18,15 +18,6 @@ export class PropertyServiceArea {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({
-    nullable: true,
-    type: 'double',
-    precision: 10,
-    scale: 2,
-    default: 0,
-  })
-  price: number;
-
   @ManyToOne(() => PropertyServiceType, item => item.propertyServiceArea, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',

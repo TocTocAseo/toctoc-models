@@ -47,7 +47,6 @@ import { OrderActivity } from './order-activity.model';
 import { OrderGift } from './order-gift.model';
 import { ServiceTypeHour } from './service-type-hour.model';
 import { PropertyServiceArea } from './property-service-area.model';
-import { ServiceTypeArea } from './service-type-area.model';
 export default [
   User,
   UserToken,
@@ -99,5 +98,4 @@ export default [
   OrderGift,
   ServiceTypeHour,
   PropertyServiceArea,
-  ServiceTypeArea,
 ];
