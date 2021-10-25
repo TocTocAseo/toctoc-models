@@ -10,6 +10,7 @@ import { Options } from './options.model';
 import { MachineDescriptionItem } from './machine-description-item.model';
 import { PropertyMachine } from './property-machine.model';
 import { Order } from './order.model';
+import { GiftMachine } from './gift-machine.model';
 @Entity()
 export class Machine {
   @PrimaryGeneratedColumn()
@@ -67,6 +68,12 @@ export class Machine {
     onUpdate: 'CASCADE',
   })
   orders: Order[];
+
+  @OneToMany(() => GiftMachine, item => item.machines, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  giftMachine: GiftMachine[];
 
   @Column(() => Options)
   options: Options;

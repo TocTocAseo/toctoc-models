@@ -11,6 +11,11 @@ export class GiftDiscount {
   @Column('double')
   discountPercent: number;
 
+  @Column({
+    length: 50,
+  })
+  name: string;
+
   @ManyToOne(() => Gift, gift => gift.giftMachine, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',

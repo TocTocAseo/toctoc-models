@@ -27,7 +27,7 @@ export class PropertyServiceArea {
   })
   price: number;
 
-  @ManyToOne(() => PropertyServiceType, item => item.propertyServiceType, {
+  @ManyToOne(() => PropertyServiceType, item => item.propertyServiceArea, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })

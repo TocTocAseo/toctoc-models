@@ -62,7 +62,7 @@ export class PropertyServiceType {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  propertyServiceType: PropertyServiceArea[];
+  propertyServiceArea: PropertyServiceArea[];
 
   @Column(() => Options)
   options: Options;
