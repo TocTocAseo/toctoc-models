@@ -13,6 +13,7 @@ import { Property } from './property.model';
 import { Order } from './order.model';
 import { OrderGift } from './order-gift.model';
 import { GiftReinforcement } from './gift-reinforcement.model';
+import { GiftType } from '../enums/gift-type.enum';
 @Entity()
 export class Gift {
   @PrimaryGeneratedColumn()
@@ -23,6 +24,13 @@ export class Gift {
 
   @Column()
   end: number;
+
+  @Column({
+    type: 'enum',
+    enum: GiftType,
+    default: GiftType.Discount,
+  })
+  giftType: GiftType;
 
   @OneToMany(() => GiftMachine, giftMachine => giftMachine.gift, {
     onDelete: 'CASCADE',

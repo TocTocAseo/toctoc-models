@@ -13,11 +13,11 @@ import { Gift } from './gift.model';
 import { Machine } from './machine.model';
 import { Options } from './options.model';
 import { OrderActivity } from './order-activity.model';
+import { OrderArea } from './order-area.model';
 import { OrderExtra } from './order-extra.model';
 import { OrderGift } from './order-gift.model';
-import { OrderPrimaryArea } from './order-primary-area.model';
-import { OrderSecondaryArea } from './order-secondary-area.model';
 import { Payment } from './payment.model';
+import { ProfessionalSchedule } from './professional-schedule.model';
 import { Professional } from './professional.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { Property } from './property.model';
@@ -141,17 +141,11 @@ export class Order {
   })
   orderExtras: OrderExtra[];
 
-  @OneToMany(() => OrderPrimaryArea, item => item.order, {
+  @OneToMany(() => OrderArea, item => item.order, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  orderPrimaryAreas: OrderPrimaryArea[];
-
-  @OneToMany(() => OrderSecondaryArea, item => item.order, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  orderSecondaryAreas: OrderSecondaryArea[];
+  orderPrimaryAreas: OrderArea[];
 
   @ManyToOne(() => PropertyServiceType, item => item.order, {
     onDelete: 'CASCADE',
@@ -170,6 +164,12 @@ export class Order {
     onUpdate: 'CASCADE',
   })
   gifts: OrderGift[];
+
+  @OneToMany(() => ProfessionalSchedule, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  schedule: ProfessionalSchedule[];
 
   @Column(() => Options)
   options: Options;

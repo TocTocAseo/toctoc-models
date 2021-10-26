@@ -6,7 +6,7 @@ import { Area } from './area.model';
 import { Order } from './order.model';
 
 @Entity()
-export class OrderPrimaryArea {
+export class OrderArea {
   @PrimaryGeneratedColumn()
   id: number;
 

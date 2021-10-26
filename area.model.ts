@@ -9,8 +9,7 @@ import {
 
 import { Options } from './options.model';
 import { AreaDescriptionItem } from './area-description-item.model';
-import { OrderPrimaryArea } from './order-primary-area.model';
-import { OrderSecondaryArea } from './order-secondary-area.model';
+import { OrderArea } from './order-area.model';
 import { PropertyServiceArea } from './property-service-area.model';
 
 @Entity()
@@ -74,17 +73,11 @@ export class Area {
   )
   areaDescriptionItem: AreaDescriptionItem[];
 
-  @OneToMany(() => OrderSecondaryArea, secondaryArea => secondaryArea.area, {
+  @OneToMany(() => OrderArea, primaryArea => primaryArea.area, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  secondaryArea: OrderSecondaryArea[];
-
-  @OneToMany(() => OrderPrimaryArea, primaryArea => primaryArea.area, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  primaryArea: OrderPrimaryArea[];
+  primaryArea: OrderArea[];
 
   @OneToMany(() => PropertyServiceArea, item => item.area, {
     onDelete: 'CASCADE',

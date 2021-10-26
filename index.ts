@@ -37,8 +37,7 @@ import { Payment } from './payment.model';
 import { Coupon } from './coupon.model';
 import { CouponUser } from './coupon-user.model';
 import { OrderExtra } from './order-extra.model';
-import { OrderPrimaryArea } from './order-primary-area.model';
-import { OrderSecondaryArea } from './order-secondary-area.model';
+import { OrderArea } from './order-area.model';
 import { SuborderStatus } from './suborder-status.model';
 import { Suborder } from './suborder.model';
 import { Activity } from './activity.model';
@@ -88,8 +87,7 @@ export default [
   CouponUser,
   Order,
   OrderExtra,
-  OrderPrimaryArea,
-  OrderSecondaryArea,
+  OrderArea,
   SuborderStatus,
   Suborder,
   Activity,
