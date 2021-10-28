@@ -3,6 +3,7 @@ import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Options } from './options.model';
 import { Order } from './order.model';
 import { Professional } from './professional.model';
+import { Suborder } from './suborder.model';
 
 @Entity()
 export class ProfessionalSchedule {
@@ -10,7 +11,7 @@ export class ProfessionalSchedule {
   id: number;
 
   @Column()
-  day: number;
+  day: Date;
 
   @Column({
     default: 0,
@@ -28,11 +29,11 @@ export class ProfessionalSchedule {
   })
   professional: Professional;
 
-  @ManyToOne(() => Order, item => item.schedule, {
+  @ManyToOne(() => Suborder, item => item.schedules, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  order: Order;
+  subOrder: Suborder;
 
   @Column(() => Options)
   options: Options;

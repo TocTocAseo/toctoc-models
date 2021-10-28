@@ -5,7 +5,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { Gift } from './gift.model';
+import { GiftProperty } from './gift-property.model';
 
 import { Options } from './options.model';
 import { Order } from './order.model';
@@ -21,11 +21,11 @@ export class OrderGift {
   })
   order: Order;
 
-  @ManyToOne(() => Gift, item => item.orderGifts, {
+  @ManyToOne(() => GiftProperty, item => item.orderGifts, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  gift: Gift;
+  gift: GiftProperty;
 
   @Column(() => Options)
   options: Options;

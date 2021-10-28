@@ -165,12 +165,6 @@ export class Order {
   })
   gifts: OrderGift[];
 
-  @OneToMany(() => ProfessionalSchedule, item => item.order, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  schedule: ProfessionalSchedule[];
-
   @Column(() => Options)
   options: Options;
 }

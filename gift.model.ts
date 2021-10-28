@@ -7,23 +7,28 @@ import {
 } from 'typeorm';
 
 import { Options } from './options.model';
-import { GiftMachine } from './gift-machine.model';
-import { GiftDiscount } from './gift-discount.model';
-import { Property } from './property.model';
-import { Order } from './order.model';
-import { OrderGift } from './order-gift.model';
-import { GiftReinforcement } from './gift-reinforcement.model';
+import { Machine } from './machine.model';
 import { GiftType } from '../enums/gift-type.enum';
+import { GiftProperty } from './gift-property.model';
 @Entity()
 export class Gift {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
-  start: number;
+  @Column('double', {
+    default: 0,
+  })
+  discountPercent: number;
 
-  @Column()
-  end: number;
+  @Column({
+    length: 50,
+  })
+  name: string;
+
+  @Column({
+    default: 0,
+  })
+  hours: number;
 
   @Column({
     type: 'enum',
@@ -32,38 +37,18 @@ export class Gift {
   })
   giftType: GiftType;
 
-  @OneToMany(() => GiftMachine, giftMachine => giftMachine.gift, {
+  @ManyToOne(() => Machine, item => item.giftMachine, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  giftMachine: GiftMachine[];
+  machine: Machine;
 
-  @OneToMany(() => GiftDiscount, giftDiscount => giftDiscount.gift, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  giftDiscount: GiftDiscount[];
-
-  @ManyToOne(() => Property, property => property.gifts, {
+  @OneToMany(() => GiftProperty, item => item.giftProperties, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
     nullable: true,
   })
-  property: Property;
-
-  @OneToMany(() => OrderGift, item => item.gift, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-    nullable: true,
-  })
-  orderGifts: OrderGift[];
-
-  @OneToMany(() => GiftReinforcement, item => item.gift, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-    nullable: true,
-  })
-  giftReinforcement: GiftReinforcement[];
+  gift: GiftProperty[];
 
   @Column(() => Options)
   options: Options;

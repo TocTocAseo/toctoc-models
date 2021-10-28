@@ -10,8 +10,7 @@ import {
 import { Options } from './options.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { PropertyMachine } from './property-machine.model';
-import { Gift } from './gift.model';
-import { Order } from './order.model';
+import { GiftProperty } from './gift-property.model';
 import { ActivityProperty } from './activity-property.model';
 @Entity()
 export class Property {
@@ -64,8 +63,8 @@ export class Property {
   })
   activityProperties: ActivityProperty[];
 
-  @OneToMany(() => Gift, gift => gift.property)
-  gifts: Gift[];
+  @OneToMany(() => GiftProperty, gift => gift.property)
+  gifts: GiftProperty[];
 
   @Column(() => Options)
   options: Options;

@@ -20,10 +20,7 @@ import { SystemQuestion } from './system-question.model';
 import { Area } from './area.model';
 import { Statuses } from './statuses.model';
 import { Machine } from './machine.model';
-import { Gift } from './gift.model';
-import { GiftDiscount } from './gift-discount.model';
-import { GiftMachine } from './gift-machine.model';
-import { GiftReinforcement } from './gift-reinforcement.model';
+import { GiftProperty } from './gift-property.model';
 import { AreaDescriptionItem } from './area-description-item.model';
 import { MachineDescriptionItem } from './machine-description-item.model';
 import { ServiceType } from './service-type.model';
@@ -46,6 +43,7 @@ import { OrderActivity } from './order-activity.model';
 import { OrderGift } from './order-gift.model';
 import { ServiceTypeHour } from './service-type-hour.model';
 import { PropertyServiceArea } from './property-service-area.model';
+import { Gift } from './gift.model';
 export default [
   User,
   UserToken,
@@ -72,9 +70,7 @@ export default [
   Machine,
   MachineDescriptionItem,
   Gift,
-  GiftDiscount,
-  GiftMachine,
-  GiftReinforcement,
+  GiftProperty,
   ServiceType,
   Property,
   PropertyServiceType,

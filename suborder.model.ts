@@ -8,6 +8,7 @@ import {
 
 import { Options } from './options.model';
 import { Order } from './order.model';
+import { ProfessionalSchedule } from './professional-schedule.model';
 import { SuborderStatus } from './suborder-status.model';
 @Entity()
 export class Suborder {
@@ -34,6 +35,12 @@ export class Suborder {
     onUpdate: 'CASCADE',
   })
   suborderStatuses: SuborderStatus[];
+
+  @OneToMany(() => ProfessionalSchedule, item => item.subOrder, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  schedules: ProfessionalSchedule[];
 
   @Column(() => Options)
   options: Options;
