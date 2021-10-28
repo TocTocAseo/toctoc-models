@@ -22,11 +22,12 @@ export class GiftProperty {
   @Column()
   end: number;
 
-  @OneToMany(() => Gift, item => item.gift, {
+  @ManyToOne(() => Gift, item => item.gift, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
+    nullable: true,
   })
-  giftProperties: Gift[];
+  giftProperties: Gift;
 
   @ManyToOne(() => Property, property => property.gifts, {
     onDelete: 'CASCADE',
