@@ -9,7 +9,6 @@ import {
 import { OrderType } from '../enums/order-type.enum';
 import { PaymentStatus } from '../enums/payment-status.enum';
 import { Coupon } from './coupon.model';
-import { Gift } from './gift.model';
 import { Machine } from './machine.model';
 import { Options } from './options.model';
 import { OrderActivity } from './order-activity.model';

@@ -1,16 +1,16 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import {Options} from './options.model';
+import { Options } from './options.model';
 @Entity()
-export class PaymentMethod{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class PaymentMethod {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 50,
-    })
-    name: string;
+  @Column({
+    length: 50,
+  })
+  name: string;
 
-    @Column(() => Options)
-    options: Options;
+  @Column(() => Options)
+  options: Options;
 }
