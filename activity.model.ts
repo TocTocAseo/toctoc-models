@@ -7,7 +7,7 @@ import {
 } from 'typeorm';
 
 import { Options } from './options.model';
-import { OrderActivity } from './order-activity.model';
+import { SubOrderActivity } from './suborder-activity.model';
 
 @Entity()
 export class Activity {
@@ -53,11 +53,11 @@ export class Activity {
   @Column(() => Options)
   options: Options;
 
-  @OneToMany(() => OrderActivity, item => item.activity, {
+  @OneToMany(() => SubOrderActivity, item => item.activity, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  activities: OrderActivity[];
+  activities: SubOrderActivity[];
 
   @AfterLoad()
   setPhotoUrl() {

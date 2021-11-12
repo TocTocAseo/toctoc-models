@@ -1,20 +1,22 @@
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 import { Options } from './options.model';
-import { PropertyServiceType } from './property-service-type.model';
 import { Area } from './area.model';
-import { Order } from './order.model';
+import { Suborder } from './suborder.model';
 
 @Entity()
-export class OrderArea {
+export class SubOrderArea {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => Order, item => item.orderPrimaryAreas, {
+  @Column()
+  quantity: number;
+
+  @ManyToOne(() => Suborder, item => item.areas, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  order: Order;
+  suborder: Suborder;
 
   @ManyToOne(() => Area, area => area.primaryArea, {
     onDelete: 'CASCADE',

@@ -1,24 +1,23 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import {Options} from './options.model';
-import {Machine} from './machine.model';
+import { Options } from './options.model';
+import { Machine } from './machine.model';
 @Entity()
-export class MachineDescriptionItem{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class MachineDescriptionItem {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 150,
-    })
-    text: string;
- 
+  @Column({
+    length: 150,
+  })
+  text: string;
 
-    @ManyToOne(() => Machine, machine => machine.machineDescriptionItem, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
-    machine: Machine;
+  @ManyToOne(() => Machine, machine => machine.machineDescriptionItem, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  machine: Machine;
 
-    @Column(() => Options)
-    options: Options;
+  @Column(() => Options)
+  options: Options;
 }

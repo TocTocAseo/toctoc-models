@@ -11,16 +11,11 @@ import { PaymentStatus } from '../enums/payment-status.enum';
 import { Coupon } from './coupon.model';
 import { Machine } from './machine.model';
 import { Options } from './options.model';
-import { OrderActivity } from './order-activity.model';
-import { OrderArea } from './order-area.model';
 import { OrderExtra } from './order-extra.model';
 import { OrderGift } from './order-gift.model';
 import { Payment } from './payment.model';
-import { ProfessionalSchedule } from './professional-schedule.model';
 import { Professional } from './professional.model';
 import { PropertyServiceType } from './property-service-type.model';
-import { Property } from './property.model';
-import { ServiceType } from './service-type.model';
 import { Suborder } from './suborder.model';
 import { UserAddress } from './user-address.model';
 import { User } from './user.model';
@@ -140,23 +135,11 @@ export class Order {
   })
   orderExtras: OrderExtra[];
 
-  @OneToMany(() => OrderArea, item => item.order, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  orderPrimaryAreas: OrderArea[];
-
   @ManyToOne(() => PropertyServiceType, item => item.order, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
   propertyServiceTypes: PropertyServiceType;
-
-  @OneToMany(() => OrderActivity, item => item.order, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  activities: OrderActivity[];
 
   @OneToMany(() => OrderGift, item => item.order, {
     onDelete: 'CASCADE',

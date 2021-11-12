@@ -34,17 +34,17 @@ import { Payment } from './payment.model';
 import { Coupon } from './coupon.model';
 import { CouponUser } from './coupon-user.model';
 import { OrderExtra } from './order-extra.model';
-import { OrderArea } from './order-area.model';
+import { SubOrderArea } from './suborder-area.model';
 import { SuborderStatus } from './suborder-status.model';
 import { Suborder } from './suborder.model';
 import { Activity } from './activity.model';
 import { ActivityProperty } from './activity-property.model';
-import { OrderActivity } from './order-activity.model';
 import { OrderGift } from './order-gift.model';
 import { ServiceTypeHour } from './service-type-hour.model';
 import { PropertyServiceArea } from './property-service-area.model';
 import { Gift } from './gift.model';
 import { Holidays } from './holidays.model';
+import { SubOrderActivity } from './suborder-activity.model';
 export default [
   User,
   UserToken,
@@ -84,12 +84,12 @@ export default [
   CouponUser,
   Order,
   OrderExtra,
-  OrderArea,
+  SubOrderArea,
   SuborderStatus,
   Suborder,
   Activity,
   ActivityProperty,
-  OrderActivity,
+  SubOrderActivity,
   OrderGift,
   ServiceTypeHour,
   PropertyServiceArea,

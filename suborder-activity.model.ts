@@ -8,18 +8,18 @@ import {
 import { Activity } from './activity.model';
 
 import { Options } from './options.model';
-import { Order } from './order.model';
+import { Suborder } from './suborder.model';
 
 @Entity()
-export class OrderActivity {
+export class SubOrderActivity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => Order, item => item.activities, {
+  @ManyToOne(() => Suborder, item => item.activities, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  order: Order;
+  suborder: Suborder;
 
   @ManyToOne(() => Activity, item => item.activities, {
     onDelete: 'CASCADE',
