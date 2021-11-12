@@ -45,6 +45,8 @@ import { PropertyServiceArea } from './property-service-area.model';
 import { Gift } from './gift.model';
 import { Holidays } from './holidays.model';
 import { SubOrderActivity } from './suborder-activity.model';
+import { AreaSection } from './area-section.model';
+import { AreaSectionDescription } from './area-section-description.model';
 export default [
   User,
   UserToken,
@@ -96,4 +98,6 @@ export default [
   Gift,
   GiftProperty,
   Holidays,
+  AreaSection,
+  AreaSectionDescription,
 ];

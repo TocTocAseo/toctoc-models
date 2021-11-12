@@ -37,6 +37,12 @@ export class Property {
   })
   hasMachine: boolean;
 
+  @Column({
+    length: 10,
+    default: 'general',
+  })
+  type: string;
+
   @OneToMany(
     () => PropertyServiceType,
     propertyServiceType => propertyServiceType.property,

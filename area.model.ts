@@ -8,9 +8,9 @@ import {
 } from 'typeorm';
 
 import { Options } from './options.model';
-import { AreaDescriptionItem } from './area-description-item.model';
 import { PropertyServiceArea } from './property-service-area.model';
 import { SubOrderArea } from './suborder-area.model';
+import { AreaSection } from './area-section.model';
 
 @Entity()
 export class Area {
@@ -64,16 +64,6 @@ export class Area {
   })
   quantity: string;
 
-  @OneToMany(
-    () => AreaDescriptionItem,
-    areaDescriptionItem => areaDescriptionItem.area,
-    {
-      onDelete: 'CASCADE',
-      onUpdate: 'CASCADE',
-    }
-  )
-  areaDescriptionItem: AreaDescriptionItem[];
-
   @OneToMany(() => SubOrderArea, item => item.area, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
@@ -85,6 +75,12 @@ export class Area {
     onUpdate: 'CASCADE',
   })
   propertyServiceArea: PropertyServiceArea[];
+
+  @OneToMany(() => AreaSection, item => item.area, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  areas: AreaSection[];
 
   @Column(() => Options)
   options: Options;

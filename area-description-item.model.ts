@@ -1,24 +1,29 @@
-import { Column,Entity,ManyToOne,PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
-import {Options} from './options.model';
-import {Area} from './area.model';
+import { Options } from './options.model';
+import { AreaSectionDescription } from './area-section-description.model';
 @Entity()
-export class AreaDescriptionItem{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class AreaDescriptionItem {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({
-        length: 150,
-    })
-    text: string;
- 
+  @Column({
+    length: 150,
+  })
+  text: string;
 
-    @ManyToOne(() => Area, area => area.areaDescriptionItem, {
-        onDelete: 'CASCADE',
-        onUpdate: 'CASCADE',
-      })
-    area: Area;
+  @OneToMany(() => AreaSectionDescription, item => item.item, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  items: AreaSectionDescription[];
 
-    @Column(() => Options)
-    options: Options;
+  @Column(() => Options)
+  options: Options;
 }
