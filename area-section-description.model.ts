@@ -8,7 +8,7 @@ export class AreaSectionDescription {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => AreaSection, item => item.areaSections, {
+  @ManyToOne(() => AreaSection, item => item.areaSectionDescription, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })

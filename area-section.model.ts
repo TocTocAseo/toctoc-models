@@ -19,7 +19,7 @@ export class AreaSection {
   })
   name: string;
 
-  @ManyToOne(() => Area, item => item.areas, {
+  @ManyToOne(() => Area, item => item.areaSections, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
@@ -29,7 +29,7 @@ export class AreaSection {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  areaSections: AreaSectionDescription[];
+  areaSectionDescription: AreaSectionDescription[];
 
   @Column(() => Options)
   options: Options;

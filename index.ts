@@ -47,6 +47,9 @@ import { Holidays } from './holidays.model';
 import { SubOrderActivity } from './suborder-activity.model';
 import { AreaSection } from './area-section.model';
 import { AreaSectionDescription } from './area-section-description.model';
+import { ActivityPropertyType } from './activity-property-type.model';
+import { ActivityType } from './activity-type.model';
+import { ActivityItemDescription } from './activity-item-description.model';
 export default [
   User,
   UserToken,
@@ -100,4 +103,7 @@ export default [
   Holidays,
   AreaSection,
   AreaSectionDescription,
+  ActivityPropertyType,
+  ActivityType,
+  ActivityItemDescription,
 ];

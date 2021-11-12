@@ -80,7 +80,7 @@ export class Area {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  areas: AreaSection[];
+  areaSections: AreaSection[];
 
   @Column(() => Options)
   options: Options;

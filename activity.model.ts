@@ -5,6 +5,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { ActivityItemDescription } from './activity-item-description.model';
 
 import { Options } from './options.model';
 import { SubOrderActivity } from './suborder-activity.model';
@@ -36,6 +37,9 @@ export class Activity {
   })
   exceptions: string;
 
+  @Column()
+  hours: number;
+
   @Column({
     nullable: false,
     type: 'double',
@@ -58,6 +62,12 @@ export class Activity {
     onUpdate: 'CASCADE',
   })
   activities: SubOrderActivity[];
+
+  @OneToMany(() => ActivityItemDescription, item => item.activity, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  itemsDescription: ActivityItemDescription[];
 
   @AfterLoad()
   setPhotoUrl() {
