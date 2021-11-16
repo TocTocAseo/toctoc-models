@@ -1,11 +1,11 @@
 import {
+  AfterLoad,
   Column,
   Entity,
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { GiftProperty } from './gift-property.model';
 
 import { Options } from './options.model';
 import { Order } from './order.model';
@@ -28,4 +28,9 @@ export class OrderImage {
 
   @Column(() => Options)
   options: Options;
+
+  @AfterLoad()
+  setPhotoUrl() {
+    this.image = `${process.env.AWS_BUCKET}/${process.env.AWS_ORDERS}/${this.image}`;
+  }
 }

@@ -26,6 +26,15 @@ export class Suborder {
   @Column({})
   date: Date;
 
+  @Column({
+    nullable: true,
+    type: 'double',
+    precision: 10,
+    scale: 2,
+    default: 0,
+  })
+  totalperday: number;
+
   @ManyToOne(() => Order, item => item.suborders, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
