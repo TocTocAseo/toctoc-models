@@ -20,6 +20,9 @@ export class ServiceType {
   })
   name: string;
 
+  @Column()
+  hours: number;
+
   @OneToMany(
     () => PropertyServiceType,
     propertyserviceType => propertyserviceType.serviceType,

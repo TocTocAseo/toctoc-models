@@ -35,6 +35,24 @@ export class Suborder {
   })
   totalperday: number;
 
+  @Column()
+  rateService: number;
+
+  @Column()
+  rateProfessional: number;
+
+  @Column({
+    length: 3,
+    default: 'yes',
+  })
+  statusRateService: string;
+
+  @Column({
+    length: 3,
+    default: 'yes',
+  })
+  statusRateProfessional: string;
+
   @ManyToOne(() => Order, item => item.suborders, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',

@@ -64,6 +64,9 @@ export class Area {
   })
   quantity: string;
 
+  @Column()
+  hours: number;
+
   @OneToMany(() => SubOrderArea, item => item.area, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
