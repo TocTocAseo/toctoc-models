@@ -83,7 +83,7 @@ export class Order {
   @Column({
     type: 'enum',
     enum: OrderType,
-    default: OrderType.Cleaning,
+    default: OrderType.General,
   })
   type: OrderType;
 
