@@ -13,6 +13,7 @@ import { Machine } from './machine.model';
 import { Options } from './options.model';
 import { OrderExtra } from './order-extra.model';
 import { OrderGift } from './order-gift.model';
+import { OrderImage } from './order-image.model';
 import { Payment } from './payment.model';
 import { Professional } from './professional.model';
 import { PropertyServiceType } from './property-service-type.model';
@@ -146,6 +147,12 @@ export class Order {
     onUpdate: 'CASCADE',
   })
   gifts: OrderGift[];
+
+  @OneToMany(() => OrderImage, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  images: OrderImage[];
 
   @Column(() => Options)
   options: Options;
