@@ -71,11 +71,11 @@ export class Suborder {
   })
   order: Order;
 
-  @OneToMany(() => SuborderStatus, item => item.suborder, {
+  @ManyToOne(() => SuborderStatus, item => item.suborder, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  suborderStatuses: SuborderStatus[];
+  suborderStatus: SuborderStatus;
 
   @OneToMany(() => ProfessionalSchedule, item => item.subOrder, {
     onDelete: 'CASCADE',

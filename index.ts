@@ -51,6 +51,7 @@ import { ActivityPropertyType } from './activity-property-type.model';
 import { ActivityType } from './activity-type.model';
 import { ActivityItemDescription } from './activity-item-description.model';
 import { OrderImage } from './order-image.model';
+import { OrderStatus } from './order-status.model';
 export default [
   User,
   UserToken,
@@ -108,4 +109,5 @@ export default [
   ActivityType,
   ActivityItemDescription,
   OrderImage,
+  OrderStatus,
 ];

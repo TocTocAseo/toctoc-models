@@ -14,6 +14,7 @@ import { Options } from './options.model';
 import { OrderExtra } from './order-extra.model';
 import { OrderGift } from './order-gift.model';
 import { OrderImage } from './order-image.model';
+import { OrderStatus } from './order-status.model';
 import { Payment } from './payment.model';
 import { Professional } from './professional.model';
 import { PropertyServiceType } from './property-service-type.model';
@@ -93,6 +94,12 @@ export class Order {
     onUpdate: 'CASCADE',
   })
   professional: Professional;
+
+  @ManyToOne(() => OrderStatus, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orderStatus: OrderStatus;
 
   @ManyToOne(() => User, item => item.orders, {
     onDelete: 'CASCADE',

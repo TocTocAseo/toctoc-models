@@ -15,11 +15,16 @@ export class SuborderStatus {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => Suborder, item => item.suborderStatuses, {
+  @Column({
+    length: 50,
+  })
+  name: string;
+
+  @OneToMany(() => Suborder, item => item.suborderStatus, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  suborder: Suborder;
+  suborder: Suborder[];
 
   @Column(() => Options)
   options: Options;
