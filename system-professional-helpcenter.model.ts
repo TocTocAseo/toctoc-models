@@ -17,7 +17,7 @@ export class SystemProfessionalHelpcenter {
     enum: ProfessionalHelpcenter,
     default: ProfessionalHelpcenter.Whatsapp,
   })
-  Type: ProfessionalHelpcenter;
+  type: ProfessionalHelpcenter;
 
   @Column(() => Options)
   options: Options;
