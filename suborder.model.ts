@@ -65,6 +65,11 @@ export class Suborder {
   })
   subOrderStatus: string;
 
+  @Column({
+    length: 150,
+  })
+  professionalComment: string;
+
   @ManyToOne(() => Order, item => item.suborders, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
