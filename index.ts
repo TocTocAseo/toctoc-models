@@ -52,6 +52,7 @@ import { ActivityType } from './activity-type.model';
 import { ActivityItemDescription } from './activity-item-description.model';
 import { OrderImage } from './order-image.model';
 import { OrderStatus } from './order-status.model';
+import { SystemProfessionalHelpcenter } from './system-professional-helpcenter.model';
 export default [
   User,
   UserToken,
@@ -110,4 +111,5 @@ export default [
   ActivityItemDescription,
   OrderImage,
   OrderStatus,
+  SystemProfessionalHelpcenter,
 ];
