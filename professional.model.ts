@@ -13,6 +13,7 @@ import { ProfessionalToken } from './professional-token.model';
 import { ProfessionalNotification } from './professional-notification.model';
 import { ProfessionalSchedule } from './professional-schedule.model';
 import { Order } from './order.model';
+import { ProfessionalPushNotification } from './professional-push-notification.model';
 
 @Entity()
 export class Professional {
@@ -123,6 +124,12 @@ export class Professional {
     onUpdate: 'CASCADE',
   })
   orders: Order[];
+
+  @OneToMany(() => ProfessionalPushNotification, item => item.professional, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  pushNotification: ProfessionalPushNotification[];
 
   @Column(() => Options)
   options: Options;

@@ -53,6 +53,10 @@ import { ActivityItemDescription } from './activity-item-description.model';
 import { OrderImage } from './order-image.model';
 import { OrderStatus } from './order-status.model';
 import { SystemProfessionalHelpcenter } from './system-professional-helpcenter.model';
+import { UserPushNotification } from './user-push-notification.model';
+import { UserPushSettingNotification } from './user-push-setting-notification.model';
+import { ProfessionalPushNotification } from './professional-push-notification.model';
+import { ProfessionalPushSettingNotification } from './professional-push-setting-notification.model';
 export default [
   User,
   UserToken,
@@ -112,4 +116,8 @@ export default [
   OrderImage,
   OrderStatus,
   SystemProfessionalHelpcenter,
+  UserPushNotification,
+  UserPushSettingNotification,
+  ProfessionalPushNotification,
+  ProfessionalPushSettingNotification,
 ];
