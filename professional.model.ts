@@ -88,6 +88,11 @@ export class Professional {
   })
   rate: number;
 
+  @Column({
+    default: '',
+  })
+  verificationCode: string;
+
   @OneToMany(
     () => ProfessionalToken,
     professionalToken => professionalToken.professional
