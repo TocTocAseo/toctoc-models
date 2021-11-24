@@ -67,6 +67,7 @@ export class Suborder {
 
   @Column({
     length: 150,
+    nullable: true,
   })
   professionalComment: string;
 
