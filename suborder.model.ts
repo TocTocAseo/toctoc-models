@@ -48,10 +48,21 @@ export class Suborder {
   rateProfessional: number;
 
   @Column({
+    default: 0,
+  })
+  rateUser: number;
+
+  @Column({
     length: 3,
     default: 'no',
   })
   statusRateService: string;
+
+  @Column({
+    length: 3,
+    default: 'no',
+  })
+  statusRateUser: string;
 
   @Column({
     length: 3,
