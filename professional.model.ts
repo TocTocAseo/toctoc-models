@@ -3,6 +3,7 @@ import {
   Column,
   Entity,
   OneToMany,
+  ManyToOne,
   OneToOne,
   PrimaryColumn,
 } from 'typeorm';
@@ -13,6 +14,7 @@ import { ProfessionalToken } from './professional-token.model';
 import { ProfessionalNotification } from './professional-notification.model';
 import { ProfessionalSchedule } from './professional-schedule.model';
 import { Order } from './order.model';
+import { Admin } from './admin.model';
 import { ProfessionalPushNotification } from './professional-push-notification.model';
 
 @Entity()
@@ -130,6 +132,12 @@ export class Professional {
     onUpdate: 'CASCADE',
   })
   pushNotification: ProfessionalPushNotification[];
+
+  @ManyToOne(() => Admin, userControl => userControl.professional, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  userControl: Admin;
 
   @Column(() => Options)
   options: Options;

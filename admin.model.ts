@@ -2,6 +2,7 @@ import { Column, Entity, OneToMany, OneToOne, PrimaryColumn } from 'typeorm';
 import { AccountType } from '../enums/account-type.enum';
 import { Options } from './options.model';
 import { AdminToken } from './admin-token.model';
+import { Professional } from './professional.model';
 import { AdminSettingNotification } from './admin-setting-notification.model';
 @Entity()
 export class Admin {
@@ -14,7 +15,7 @@ export class Admin {
     length: 50,
   })
   fullname: string;
- 
+
 
   @Column({
     length: 50,
@@ -33,8 +34,8 @@ export class Admin {
 
   @Column({ nullable: true })
   photoUrl: string;
- 
- 
+
+
   @Column({
     length: 20,
   })
@@ -52,7 +53,7 @@ export class Admin {
   type: AccountType;
   @Column({
     length: 20,
-    default:'admin'
+    default: 'admin'
   })
   role: string;
 
@@ -61,6 +62,9 @@ export class Admin {
 
   @OneToOne(() => AdminSettingNotification, notif => notif.user)
   notificationSettings: AdminSettingNotification;
+
+  @OneToMany(() => Professional, professional => professional.userControl)
+  professional: Professional[];
 
   @Column(() => Options)
   options: Options;
