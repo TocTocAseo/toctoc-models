@@ -57,6 +57,7 @@ import { UserPushNotification } from './user-push-notification.model';
 import { UserPushSettingNotification } from './user-push-setting-notification.model';
 import { ProfessionalPushNotification } from './professional-push-notification.model';
 import { ProfessionalPushSettingNotification } from './professional-push-setting-notification.model';
+import { OrderGateway } from './order-gateway.model';
 export default [
   User,
   UserToken,
@@ -120,4 +121,5 @@ export default [
   UserPushSettingNotification,
   ProfessionalPushNotification,
   ProfessionalPushSettingNotification,
+  OrderGateway,
 ];

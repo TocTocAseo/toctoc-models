@@ -15,6 +15,7 @@ import { Coupon } from './coupon.model';
 import { Machine } from './machine.model';
 import { Options } from './options.model';
 import { OrderExtra } from './order-extra.model';
+import { OrderGateway } from './order-gateway.model';
 import { OrderGift } from './order-gift.model';
 import { OrderImage } from './order-image.model';
 import { OrderStatus } from './order-status.model';
@@ -163,6 +164,12 @@ export class Order {
     onUpdate: 'CASCADE',
   })
   images: OrderImage[];
+
+  @OneToMany(() => OrderGateway, item => item.order, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  orderGateway: OrderGateway[];
 
   @Column({
     type: 'enum',
