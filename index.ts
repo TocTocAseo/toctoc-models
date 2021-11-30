@@ -30,7 +30,6 @@ import { PropertyMachine } from './property-machine.model';
 import { SystemContactNumber } from './system-contact-number.model';
 import { SystemCityDistrict } from './system-city-district.model';
 import { Order } from './order.model';
-import { Payment } from './payment.model';
 import { Coupon } from './coupon.model';
 import { CouponUser } from './coupon-user.model';
 import { OrderExtra } from './order-extra.model';
@@ -92,7 +91,6 @@ export default [
   SystemContactNumber,
   SystemCityDistrict,
   Order,
-  Payment,
   Coupon,
   CouponUser,
   Order,

@@ -14,7 +14,6 @@ import { UserToken } from './user-token.model';
 import { UserNotification } from './user-notification.model';
 import { UserAddress } from './user-address.model';
 import { Order } from './order.model';
-import { Payment } from './payment.model';
 import { CouponUser } from './coupon-user.model';
 import { UserPushNotification } from './user-push-notification.model';
 @Entity()
@@ -105,12 +104,6 @@ export class User implements BaseUser {
     onUpdate: 'CASCADE',
   })
   orders: Order[];
-
-  @OneToMany(() => Payment, item => item.user, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  payments: Payment[];
 
   @OneToMany(() => CouponUser, item => item.user, {
     onDelete: 'CASCADE',

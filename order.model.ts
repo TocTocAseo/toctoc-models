@@ -13,13 +13,11 @@ import { PaymentStatus } from '../enums/payment-status.enum';
 import { Status } from '../enums/status.enum';
 import { Coupon } from './coupon.model';
 import { Machine } from './machine.model';
-import { Options } from './options.model';
 import { OrderExtra } from './order-extra.model';
 import { OrderGateway } from './order-gateway.model';
 import { OrderGift } from './order-gift.model';
 import { OrderImage } from './order-image.model';
 import { OrderStatus } from './order-status.model';
-import { Payment } from './payment.model';
 import { Professional } from './professional.model';
 import { PropertyServiceType } from './property-service-type.model';
 import { Suborder } from './suborder.model';
@@ -122,12 +120,6 @@ export class Order {
     onUpdate: 'CASCADE',
   })
   machine: Machine;
-
-  @ManyToOne(() => Payment, item => item.order, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  payment: Payment;
 
   @ManyToOne(() => Coupon, item => item.orders, {
     onDelete: 'CASCADE',
