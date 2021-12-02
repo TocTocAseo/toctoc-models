@@ -1,6 +1,7 @@
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Options } from './options.model';
 import { CouponType } from '../enums/coupon-type.enum';
+import { CouponTypeUse } from '../enums/coupon-type-use.enum';
 import { CouponUser } from './coupon-user.model';
 import { Order } from './order.model';
 
@@ -36,6 +37,13 @@ export class Coupon {
     comment: 'Máximo de usos permitidos',
   })
   maxQtyUses: number;
+
+  @Column({
+    type: 'enum',
+    enum: CouponTypeUse,
+    default: CouponTypeUse.Multiple,
+  })
+  typeUse: CouponTypeUse;
 
   @Column({
     type: 'date',
