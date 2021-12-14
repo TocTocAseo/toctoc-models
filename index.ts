@@ -47,7 +47,6 @@ import { SubOrderActivity } from './suborder-activity.model';
 import { AreaSection } from './area-section.model';
 import { AreaSectionDescription } from './area-section-description.model';
 import { ActivityPropertyType } from './activity-property-type.model';
-import { ActivityType } from './activity-type.model';
 import { ActivityItemDescription } from './activity-item-description.model';
 import { OrderImage } from './order-image.model';
 import { OrderStatus } from './order-status.model';
@@ -57,6 +56,8 @@ import { UserPushSettingNotification } from './user-push-setting-notification.mo
 import { ProfessionalPushNotification } from './professional-push-notification.model';
 import { ProfessionalPushSettingNotification } from './professional-push-setting-notification.model';
 import { OrderGateway } from './order-gateway.model';
+import { Pet } from './pet.model';
+import { UserPet } from './user-pet.model';
 export default [
   User,
   UserToken,
@@ -110,7 +111,6 @@ export default [
   AreaSection,
   AreaSectionDescription,
   ActivityPropertyType,
-  ActivityType,
   ActivityItemDescription,
   OrderImage,
   OrderStatus,
@@ -120,4 +120,6 @@ export default [
   ProfessionalPushNotification,
   ProfessionalPushSettingNotification,
   OrderGateway,
+  Pet,
+  UserPet,
 ];

@@ -6,9 +6,9 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { ActivityProperty } from './activity-property.model';
-import { ActivityType } from './activity-type.model';
 import { Activity } from './activity.model';
 import { Options } from './options.model';
+import { PropertyServiceType } from './property-service-type.model';
 import { Property } from './property.model';
 
 @Entity()
@@ -22,11 +22,11 @@ export class ActivityPropertyType {
   })
   activityProperty: ActivityProperty;
 
-  @ManyToOne(() => ActivityType, item => item.activityPropertyType, {
+  @ManyToOne(() => PropertyServiceType, item => item.activityPropertyType, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
-  activityType: ActivityType;
+  propertyServiceType: PropertyServiceType;
 
   @Column(() => Options)
   options: Options;

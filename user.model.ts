@@ -16,6 +16,8 @@ import { UserAddress } from './user-address.model';
 import { Order } from './order.model';
 import { CouponUser } from './coupon-user.model';
 import { UserPushNotification } from './user-push-notification.model';
+import { Pet } from './pet.model';
+import { UserPet } from './user-pet.model';
 @Entity()
 export class User implements BaseUser {
   @PrimaryColumn({
@@ -116,6 +118,12 @@ export class User implements BaseUser {
     onUpdate: 'CASCADE',
   })
   pushNotification: UserPushNotification[];
+
+  @OneToMany(() => UserPet, item => item.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  userPets: UserPet[];
 
   @Column(() => Options)
   options: Options;
