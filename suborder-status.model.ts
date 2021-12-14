@@ -20,6 +20,11 @@ export class SuborderStatus {
   })
   name: string;
 
+  @Column({
+    length: 10,
+  })
+  color: string;
+
   @OneToMany(() => Suborder, item => item.suborderStatus, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
