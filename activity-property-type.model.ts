@@ -9,7 +9,6 @@ import { ActivityProperty } from './activity-property.model';
 import { Activity } from './activity.model';
 import { Options } from './options.model';
 import { PropertyServiceType } from './property-service-type.model';
-import { Property } from './property.model';
 
 @Entity()
 export class ActivityPropertyType {
