@@ -18,6 +18,8 @@ import { CouponUser } from './coupon-user.model';
 import { UserPushNotification } from './user-push-notification.model';
 import { Pet } from './pet.model';
 import { UserPet } from './user-pet.model';
+import { UserContactOptions } from './user-contact-options.model';
+import { UserSocialNetwork } from './user-social-network.model';
 @Entity()
 export class User implements BaseUser {
   @PrimaryColumn({
@@ -124,6 +126,18 @@ export class User implements BaseUser {
     onUpdate: 'CASCADE',
   })
   userPets: UserPet[];
+
+  @OneToMany(() => UserSocialNetwork, item => item.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  userSocialNetwork: UserSocialNetwork[];
+
+  @OneToMany(() => UserContactOptions, item => item.user, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  userContactOption: UserContactOptions[];
 
   @Column(() => Options)
   options: Options;

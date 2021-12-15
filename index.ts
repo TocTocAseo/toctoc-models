@@ -58,6 +58,8 @@ import { ProfessionalPushSettingNotification } from './professional-push-setting
 import { OrderGateway } from './order-gateway.model';
 import { Pet } from './pet.model';
 import { UserPet } from './user-pet.model';
+import { UserContactOptions } from './user-contact-options.model';
+import { UserSocialNetwork } from './user-social-network.model';
 export default [
   User,
   UserToken,
@@ -122,4 +124,6 @@ export default [
   OrderGateway,
   Pet,
   UserPet,
+  UserContactOptions,
+  UserSocialNetwork,
 ];
