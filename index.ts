@@ -60,6 +60,8 @@ import { Pet } from './pet.model';
 import { UserPet } from './user-pet.model';
 import { UserContactOptions } from './user-contact-options.model';
 import { UserSocialNetwork } from './user-social-network.model';
+import { UserFaqAnswer } from './user-faq-answer.model';
+import { UserFaq } from './user-faq.model';
 export default [
   User,
   UserToken,
@@ -126,4 +128,6 @@ export default [
   UserPet,
   UserContactOptions,
   UserSocialNetwork,
+  UserFaq,
+  UserFaqAnswer,
 ];
