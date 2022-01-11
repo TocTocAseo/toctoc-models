@@ -29,11 +29,12 @@ export class ProfessionalSchedule {
   })
   professional: Professional;
 
-  @ManyToOne(() => Suborder, item => item.schedules, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
+  /* columna dayNumber guarda el dia de la semana
+  0 => domingo ... 6=>sabado */
+  @Column({
+    default: 0,
   })
-  subOrder: Suborder;
+  dayNumber: number;
 
   @Column(() => Options)
   options: Options;
