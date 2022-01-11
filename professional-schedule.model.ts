@@ -3,7 +3,6 @@ import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Options } from './options.model';
 import { Order } from './order.model';
 import { Professional } from './professional.model';
-import { Suborder } from './suborder.model';
 
 @Entity()
 export class ProfessionalSchedule {

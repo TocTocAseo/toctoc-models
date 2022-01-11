@@ -97,12 +97,6 @@ export class Suborder {
   })
   suborderStatus: SuborderStatus;
 
-  @OneToMany(() => ProfessionalSchedule, item => item.subOrder, {
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-  })
-  schedules: ProfessionalSchedule[];
-
   @OneToMany(() => SubOrderActivity, item => item.suborder, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
