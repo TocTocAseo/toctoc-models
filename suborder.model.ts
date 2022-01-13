@@ -11,7 +11,7 @@ import { Status } from '../enums/status.enum';
 
 import { Options } from './options.model';
 import { Order } from './order.model';
-import { ProfessionalSchedule } from './professional-schedule.model';
+// import { ProfessionalSchedule } from './professional-schedule.model';
 import { SubOrderActivity } from './suborder-activity.model';
 import { SubOrderArea } from './suborder-area.model';
 import { SuborderStatus } from './suborder-status.model';

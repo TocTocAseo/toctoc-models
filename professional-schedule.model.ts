@@ -10,7 +10,7 @@ export class ProfessionalSchedule {
   id: number;
 
   @Column()
-  day: Date;
+  day: String;
 
   @Column({
     default: 0,
@@ -22,18 +22,21 @@ export class ProfessionalSchedule {
   })
   hourEnd: number;
 
+
+  /* columna dayNumber guarda el dia de la semana
+  0 => domingo ... 6=>sabado */
+  @Column({
+    default: 0,
+    nullable: true
+  })
+  dayNumber: number;
+
   @ManyToOne(() => Professional, professional => professional.schedule, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
   })
   professional: Professional;
 
-  /* columna dayNumber guarda el dia de la semana
-  0 => domingo ... 6=>sabado */
-  @Column({
-    default: 0,
-  })
-  dayNumber: number;
 
   @Column(() => Options)
   options: Options;
