@@ -16,6 +16,7 @@ import { ProfessionalSchedule } from './professional-schedule.model';
 import { Order } from './order.model';
 import { Admin } from './admin.model';
 import { ProfessionalPushNotification } from './professional-push-notification.model';
+import { StatusProfessional } from '../enums/status_professional.enum';
 
 @Entity()
 export class Professional {
@@ -141,6 +142,13 @@ export class Professional {
 
   @Column(() => Options)
   options: Options;
+
+  @Column({
+    type: 'enum',
+    enum: StatusProfessional,
+    default: StatusProfessional.Active,
+  })
+  status: StatusProfessional;
 
   @AfterLoad()
   setPhotoUrl() {
