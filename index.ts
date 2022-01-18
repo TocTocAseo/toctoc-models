@@ -62,6 +62,7 @@ import { UserContactOptions } from './user-contact-options.model';
 import { UserSocialNetwork } from './user-social-network.model';
 import { UserFaqAnswer } from './user-faq-answer.model';
 import { UserFaq } from './user-faq.model';
+import { SystemDiscount } from './system-discount.model';
 export default [
   User,
   UserToken,
@@ -120,6 +121,7 @@ export default [
   OrderStatus,
   SystemProfessionalHelpcenter,
   UserPushNotification,
+  SystemDiscount,
   UserPushSettingNotification,
   ProfessionalPushNotification,
   ProfessionalPushSettingNotification,
