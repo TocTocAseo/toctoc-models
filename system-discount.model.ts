@@ -12,8 +12,9 @@ import {
   
     @Column({
       length: 3,
+      default: 0
     })
-    discount: string;
+    discount: number;
   
     @Column(() => Options)
     options: Options;
