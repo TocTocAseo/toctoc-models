@@ -11,7 +11,6 @@ import {
     id: number;
   
     @Column({
-      length: 3,
       default: 0
     })
     discount: number;
