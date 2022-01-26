@@ -63,6 +63,7 @@ import { UserSocialNetwork } from './user-social-network.model';
 import { UserFaqAnswer } from './user-faq-answer.model';
 import { UserFaq } from './user-faq.model';
 import { SystemDiscount } from './system-discount.model';
+import { GiftFirtsTime } from './gift-firts-time.model';
 export default [
   User,
   UserToken,
@@ -132,4 +133,5 @@ export default [
   UserSocialNetwork,
   UserFaq,
   UserFaqAnswer,
+  GiftFirtsTime,
 ];
