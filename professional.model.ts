@@ -143,12 +143,6 @@ export class Professional {
   @Column(() => Options)
   options: Options;
 
-  @Column({
-    type: 'enum',
-    enum: StatusProfessional,
-    default: StatusProfessional.Active,
-  })
-  status: StatusProfessional;
 
   @AfterLoad()
   setPhotoUrl() {
