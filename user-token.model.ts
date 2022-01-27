@@ -9,7 +9,7 @@ export class UserToken implements BaseToken {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
+  @Column({ nullable: true })
   pushToken: string;
 
   @Column({ nullable: true })
@@ -30,10 +30,11 @@ export class UserToken implements BaseToken {
   @Column({
     type: 'enum',
     enum: Platform,
+    default: Platform.UserAndroid,
   })
   platform: Platform;
 
-  @Column()
+  @Column({ nullable: true })
   lastUsed: Date;
 
   @Column(() => Options)
