@@ -17,6 +17,7 @@ export class UserToken implements BaseToken {
 
   @Column({
     length: 50,
+    default: '1.0.0',
   })
   version: string;
 
