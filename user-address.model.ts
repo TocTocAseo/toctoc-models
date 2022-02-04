@@ -22,6 +22,12 @@ export class UserAddress {
 
   @Column({
     length: 50,
+    nullable: true,
+  })
+  name: string;
+
+  @Column({
+    length: 50,
   })
   typeHouse: string;
 
