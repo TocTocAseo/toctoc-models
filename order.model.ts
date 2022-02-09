@@ -30,7 +30,7 @@ export class Order {
   id: number;
 
   @Column({
-    length: 50,
+    length: 200,
   })
   comments: string;
 
