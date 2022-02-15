@@ -33,6 +33,12 @@ export class Coupon {
   discountValue: number;
 
   @Column({
+    type: 'integer',
+    default: 0,
+  })
+  uses: number;
+
+  @Column({
     default: 0,
     comment: 'Máximo de usos permitidos',
   })
