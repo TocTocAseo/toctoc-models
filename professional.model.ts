@@ -17,6 +17,7 @@ import { Order } from './order.model';
 import { Admin } from './admin.model';
 import { ProfessionalPushNotification } from './professional-push-notification.model';
 import { StatusProfessional } from '../enums/status_professional.enum';
+import { SystemCity } from './system-city.model';
 
 @Entity()
 export class Professional {
@@ -143,6 +144,12 @@ export class Professional {
   @Column(() => Options)
   options: Options;
 
+  @ManyToOne(() => SystemCity, item => item.professional, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+    nullable: true,
+  })
+  city: SystemCity[];
 
   @AfterLoad()
   setPhotoUrl() {

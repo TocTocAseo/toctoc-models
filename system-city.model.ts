@@ -6,6 +6,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Options } from './options.model';
+import { Professional } from './professional.model';
 import { SystemCityDistrict } from './system-city-district.model';
 import { SystemState } from './system-state.model';
 import { UserAddress } from './user-address.model';
@@ -38,4 +39,10 @@ export class SystemCity {
     onUpdate: 'CASCADE',
   })
   address: UserAddress[];
+
+  @OneToMany(() => Professional, item => item.city, {
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  professional: Professional[];
 }
