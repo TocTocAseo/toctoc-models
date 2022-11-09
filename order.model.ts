@@ -94,6 +94,7 @@ export class Order {
   @ManyToOne(() => Professional, professional => professional.orders, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
+    nullable: true,
   })
   professional: Professional;
 
