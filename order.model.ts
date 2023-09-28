@@ -1,4 +1,5 @@
 import {
+  AfterLoad,
   Column,
   CreateDateColumn,
   Entity,
@@ -91,6 +92,15 @@ export class Order {
   })
   type: OrderType;
 
+  paymentLink: string;
+
+  @Column({
+    type: 'enum',
+    enum: ['backoffice', 'app'],
+    default: 'app',
+  })
+  platform: string;
+
   @ManyToOne(() => Professional, professional => professional.orders, {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE',
@@ -176,4 +186,27 @@ export class Order {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  @AfterLoad()
+  setParams() {
+    let userFullname = 'toctoc';
+    let address = 'no definida';
+    if (this.address) {
+      address = '';
+      address += this.address.neighborhood;
+      address += ` ${this.address.typeStreet}`;
+      address += ` ${this.address.street}`;
+      address += ` ${this.address.streetNumber}`;
+      address += ` ${this.address.interior}`;
+      address += ` ${this.address.numberInterior}`;
+    }
+
+    if (this.user) {
+      userFullname = this.user.fullname;
+    }
+
+    this.paymentLink = `${process.env.URL_API_USER}/payment/${this.id}/${
+      this.total
+    }/${encodeURIComponent(userFullname)}/${encodeURIComponent(address)}`;
+  }
 }
