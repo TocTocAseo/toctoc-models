@@ -4,6 +4,7 @@ import {
   OneToMany,
   ManyToOne,
   PrimaryGeneratedColumn,
+  AfterLoad,
 } from 'typeorm';
 
 import { Options } from './options.model';
@@ -71,6 +72,14 @@ export class PropertyServiceType {
   })
   activityPropertyType: ActivityPropertyType[];
 
+  @Column({ type: 'text', nullable: true })
+  description: string;
+
   @Column(() => Options)
   options: Options;
+
+  @AfterLoad()
+  setData() {
+    this.description = this.description || '';
+  }
 }
